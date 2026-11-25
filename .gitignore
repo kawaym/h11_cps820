@@ -67,3 +67,7 @@ coverage.xml
 # Sphinx documentation
 doc/_build/
 .venv/
+
+.env
+.env.*
+!.env.example
