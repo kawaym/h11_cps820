@@ -1,14 +1,11 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "ollama/qwen3.5:9b_128k",
+  "model": "{env:OPENCODE_MODEL}",
   "providers": {
     "ollama": {
       "settings": {
         "baseURL": "http://harpa.cos.ufrj.br:11434/v1",
         "apiKey": "ollama"
-      },
-      "models": {
-        "qwen3.5:9b_128k": {}
       }
     }
   },
