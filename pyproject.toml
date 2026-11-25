@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "h11"
+dynamic = ["version"]
+description = "A pure-Python, bring-your-own-I/O implementation of HTTP/1.1"
+license = { text = "MIT" }
+requires-python = ">=3.8"
+
+[project.optional-dependencies]
+test = ["pytest", "pytest-cov"]
+
+[tool.setuptools]
+package-dir = { "h11" = "src" }
+packages = ["h11"]
+
+[tool.setuptools.package-data]
+h11 = ["py.typed"]
+
+[tool.setuptools.dynamic]
+version = { attr = "h11._version.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+strict = true
+warn_unused_configs = true
+warn_unused_ignores = true
+show_error_codes = true
