@@ -1,0 +1,188 @@
+{
+  "verificado_em_utc": "2026-12-14T20:05:24.260967+00:00",
+  "metodo": "Snapshot comparado com a worktree e os hashes. Coverage.py repetido. Bancos verificados e dumps comparados com nova exportação.",
+  "experimentos": {
+    "exp1": {
+      "total_mutantes_modulo_verificados": 412,
+      "dump_regenerado": false,
+      "baseline_pytest": {
+        "codigo": 0,
+        "coletados": 7,
+        "aprovados": 7,
+        "falhas": 0,
+        "pulados": 0,
+        "erros_coleta": 0,
+        "erros_setup_teardown": 0
+      },
+      "hash_python_src": "5892fdd5340c483f816ebb8e1f432b07fcdc7eb9f6e2421d320f086f70334bb4",
+      "sha256_snapshot": "021d41dcfe53d55e137e31f187d8c643cf803117013ec0b68391a89b9573560a",
+      "sha256_coverage_json": "6a654fc5f439c37160d6f01c04e540e10161b403929a1105683dfaa8144ea46a",
+      "sha256_cosmic_sqlite": "ecfa908b02e7878e64bbffadb6cba13584614de47b2c26775e9685ee079d7528",
+      "sha256_cosmic_jsonl": "a507ac942e2ae7d721d49314522192408840397b2218f6f9a9671d6435410b19"
+    },
+    "exp2": {
+      "total_mutantes_modulo_verificados": 412,
+      "dump_regenerado": false,
+      "baseline_pytest": {
+        "codigo": 0,
+        "coletados": 35,
+        "aprovados": 35,
+        "falhas": 0,
+        "pulados": 0,
+        "erros_coleta": 0,
+        "erros_setup_teardown": 0
+      },
+      "hash_python_src": "5892fdd5340c483f816ebb8e1f432b07fcdc7eb9f6e2421d320f086f70334bb4",
+      "sha256_snapshot": "49068a539bd7f0110174d4695656279455c1bd2642a1a167ad1c822bbeee9f05",
+      "sha256_coverage_json": "2b6686879cea85fb3eb243ed89fca29319e885378ac27702d7364095383feee7",
+      "sha256_cosmic_sqlite": "99ad6e2edfb8bcfec26d43b07d0e585a618a5c0d301e635f9f33081956a164f5",
+      "sha256_cosmic_jsonl": "d509b93918ad6b4ba844ddab31a3001230d61addb9083362852188af474d16b7"
+    },
+    "exp4": {
+      "total_mutantes_modulo_verificados": 412,
+      "dump_regenerado": false,
+      "baseline_pytest": {
+        "codigo": 0,
+        "coletados": 18,
+        "aprovados": 12,
+        "falhas": 0,
+        "pulados": 6,
+        "erros_coleta": 0,
+        "erros_setup_teardown": 0
+      },
+      "hash_python_src": "5892fdd5340c483f816ebb8e1f432b07fcdc7eb9f6e2421d320f086f70334bb4",
+      "sha256_snapshot": "edcf347043379b40eb4a5995f3d9a982d6ba3b16ad93c7f8d25263ab0a32ee8d",
+      "sha256_coverage_json": "f2db55af83ea08229b2a3de4499e21b290db5928b0212836bfd812c31d58613a",
+      "sha256_cosmic_sqlite": "42a303743b341108f900df46d7862452b5ea6c0887a6500a309c85da7cbcae4e",
+      "sha256_cosmic_jsonl": "7f9222a060969d90cfc8bde5f1eccdf95223fb42576d49f53e5193b80062542c"
+    },
+    "exp5": {
+      "total_mutantes_modulo_verificados": 412,
+      "dump_regenerado": true,
+      "baseline_pytest": {
+        "codigo": 0,
+        "coletados": 55,
+        "aprovados": 55,
+        "falhas": 0,
+        "pulados": 0,
+        "erros_coleta": 0,
+        "erros_setup_teardown": 0
+      },
+      "hash_python_src": "5892fdd5340c483f816ebb8e1f432b07fcdc7eb9f6e2421d320f086f70334bb4",
+      "sha256_snapshot": "82c63c34db43683675c13636c95e5b40a9dd0aa28be6b3c424be2f6679670ac0",
+      "sha256_coverage_json": "f093cc766ef41b9c8f04c339cf1bb02a03bd66b579702fe59eda68e7d414e078",
+      "sha256_cosmic_sqlite": "52aa110152e45bdecfcb683ae87f6ac6a92903553df672b8940b52c5c8fe304c",
+      "sha256_cosmic_jsonl": "801b600b16227d023fac2b2bdb54725085530dcb83e0693a1c0263b5dcebdabe"
+    },
+    "exp6": {
+      "total_mutantes_modulo_verificados": 412,
+      "dump_regenerado": true,
+      "baseline_pytest": {
+        "codigo": 0,
+        "coletados": 46,
+        "aprovados": 46,
+        "falhas": 0,
+        "pulados": 0,
+        "erros_coleta": 0,
+        "erros_setup_teardown": 0
+      },
+      "hash_python_src": "5892fdd5340c483f816ebb8e1f432b07fcdc7eb9f6e2421d320f086f70334bb4",
+      "sha256_snapshot": "bb4f7ba32c5db5a41577ffc730c65b19e506e1841825316fa1ba666e51f2029a",
+      "sha256_coverage_json": "f08402c256fc26880ff76987c1f0b72ca3e98b04a120c01e6b012c12133a9b9e",
+      "sha256_cosmic_sqlite": "8e43586b1fe7d1e9d958c790215171b1ffb6a100c27110282e9a37ddb5a9793b",
+      "sha256_cosmic_jsonl": "48438088e94f9bc37c767bd219c74ae20d105854fc163e53b90dd78193e596aa"
+    },
+    "exp7": {
+      "total_mutantes_modulo_verificados": 412,
+      "dump_regenerado": true,
+      "baseline_pytest": {
+        "codigo": 0,
+        "coletados": 70,
+        "aprovados": 70,
+        "falhas": 0,
+        "pulados": 0,
+        "erros_coleta": 0,
+        "erros_setup_teardown": 0
+      },
+      "hash_python_src": "5892fdd5340c483f816ebb8e1f432b07fcdc7eb9f6e2421d320f086f70334bb4",
+      "sha256_snapshot": "9ee9b969f8d90737c4b4d531e11a84b282493220d77327f7fb2899fd76d4a614",
+      "sha256_coverage_json": "399fd23ded9024a33c9a170a8b192b9a4ba51a65297b1e40c335902403e1f9a9",
+      "sha256_cosmic_sqlite": "5c043c47a44b145785f8e6bb7b467169a87595e78c8da6e77f8e3f0094915f5e",
+      "sha256_cosmic_jsonl": "45ce6f84b74e2cde7212e3c2964891402ac64dd4bfc973e030d73793868cc9f6"
+    },
+    "exp8": {
+      "total_mutantes_modulo_verificados": 412,
+      "dump_regenerado": false,
+      "baseline_pytest": {
+        "codigo": 0,
+        "coletados": 17,
+        "aprovados": 17,
+        "falhas": 0,
+        "pulados": 0,
+        "erros_coleta": 0,
+        "erros_setup_teardown": 0
+      },
+      "hash_python_src": "5892fdd5340c483f816ebb8e1f432b07fcdc7eb9f6e2421d320f086f70334bb4",
+      "sha256_snapshot": "6a2fb56092842b0715bb21d4d8d033b94d07686c4890b626482ccd2738d5c27f",
+      "sha256_coverage_json": "75d6551f8d7bf82ecb9b5fcfedba5868638c4164fa84a9662ff1fdca7759e187",
+      "sha256_cosmic_sqlite": "e9aa16f42491f1fb473e615bd5c24c6a0637994d9623ea79e864167cb66b4653",
+      "sha256_cosmic_jsonl": "cb318bb3a7e7276fd7a334aea14cc93e656bf7028f3b7cda429da38139848ede"
+    },
+    "exp9": {
+      "total_mutantes_modulo_verificados": 412,
+      "dump_regenerado": false,
+      "baseline_pytest": {
+        "codigo": 0,
+        "coletados": 5,
+        "aprovados": 5,
+        "falhas": 0,
+        "pulados": 0,
+        "erros_coleta": 0,
+        "erros_setup_teardown": 0
+      },
+      "hash_python_src": "5892fdd5340c483f816ebb8e1f432b07fcdc7eb9f6e2421d320f086f70334bb4",
+      "sha256_snapshot": "86a82c7ca214568ec8cf85707a747e5505d83072c598f16d052f622204ae154d",
+      "sha256_coverage_json": "c45b14f7bc5bb1eabfeb8ed51e70e5324199b826b370e269f7eac9f0be365c5d",
+      "sha256_cosmic_sqlite": "85437d61bbed9515025dd9ee98e97add49ecfbd8f0b5972e99ecb00639dfc09a",
+      "sha256_cosmic_jsonl": "19cc0001da05f8e42e843a59583af1ddd32f3496f2a56e64a0196254ad105d51"
+    },
+    "exp10": {
+      "total_mutantes_modulo_verificados": 412,
+      "dump_regenerado": false,
+      "baseline_pytest": {
+        "codigo": 0,
+        "coletados": 15,
+        "aprovados": 15,
+        "falhas": 0,
+        "pulados": 0,
+        "erros_coleta": 0,
+        "erros_setup_teardown": 0
+      },
+      "hash_python_src": "5892fdd5340c483f816ebb8e1f432b07fcdc7eb9f6e2421d320f086f70334bb4",
+      "sha256_snapshot": "ac30620b8060faf45b3cc8a8e809813fdcb5bab579cee4444438d0ac6845897f",
+      "sha256_coverage_json": "7fe594830bfe69840d93876e40c4f1b9b3d65f83032a0ad164654f7ae9eaf782",
+      "sha256_cosmic_sqlite": "1b3761b451e98d23b3cc2c3c461292d38b93f5c868b9beb4f345b85ff3246cfc",
+      "sha256_cosmic_jsonl": "8767e256599707a7c44668a8afe806beca46cd539560f7ae722057b9c0e772ef"
+    }
+  },
+  "referencia": {
+    "execucao_id": "REF-H11",
+    "sha_codigo": "62c5068c971579d61fa1b55373390e12f25fd856",
+    "verificado_em_utc": "2026-12-14T21:32:17.720198+00:00",
+    "total_mutantes_modulo_verificados": 412,
+    "baseline_pytest": {
+      "codigo": 0,
+      "coletados": 78,
+      "aprovados": 78,
+      "falhas": 0,
+      "pulados": 0,
+      "erros_coleta": 0,
+      "erros_setup_teardown": 0
+    },
+    "mesmas_especificacoes_de_mutacao_dos_experimentos": true,
+    "sha256_snapshot": "1274648ef5ec16e936a2f8b685eea181d8279b53dba857d4a5dc059de42bf59b",
+    "sha256_coverage_json": "a58d0c2fe58043deab615559d53822eaca585f6e4dfe0c55e63d95d6e5f50d80",
+    "sha256_cosmic_sqlite": "29644b5f0c28ecc038d4da2611578944f7a3a0fd4542f09fda6c0d1c7be1a095",
+    "sha256_cosmic_jsonl": "2ccd4daedf3d164003f756d61be0558a55c946d62227bf800c5b41265bc78b23"
+  }
+}

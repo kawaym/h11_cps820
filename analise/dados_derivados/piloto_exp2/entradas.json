@@ -1,0 +1,13 @@
+{
+  "execucao": "exp2",
+  "sha": "022db126d5d7cf0af06f0dca4bf71bc1ea4da062",
+  "coverage_meta": {
+    "format": 3,
+    "version": "7.18.0",
+    "timestamp": "2026-12-09T14:35:34.582559",
+    "branch_coverage": true,
+    "show_contexts": false
+  },
+  "coverage_json_sha256": "4b51411f42a743e319f9b992cc7c57cc775ad1aa8ed3e4b77e30d996cfc8a124",
+  "cosmic_jsonl_sha256": "12208b8c1012c5d870e2dcaeb142966cf013707b4803f7ad43c83a57b501701f"
+}

@@ -1,0 +1,13 @@
+[project]
+name = "cps820-analise"
+version = "0.1.0"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "ipykernel",
+    "matplotlib",
+    "notebook",
+    "pandas",
+]
+
+[tool.uv]
+package = false
