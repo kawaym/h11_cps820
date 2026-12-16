@@ -4,7 +4,8 @@ Branch de trabalho interno da equipe. A análise reúne os resultados de cobertu
 
 | Material | Onde encontrar |
 | --- | --- |
-| Notebooks 00 a 09 e figuras | [Índice da análise](analise/notebooks/README.md) |
+| Insights com a alocação confirmada, assinados como feitos por IA | [Insights](analise/insights.md) |
+| Notebooks 00 a 12 e figuras | [Índice da análise](analise/notebooks/README.md) |
 | Gráficos sem executar código | [Figuras em PNG e SVG](analise/notebooks/figuras/) |
 | Grafo de fluxo de controle | [Mapa e painéis](analise/notebooks/figuras/gfc_connection/README.md) |
 | Dados | [Resumo das execuções](analise/dados_derivados/resumo_execucoes.csv) · [Caracterização](analise/dados_derivados/caracterizacao_participantes.csv) · [Coleta detalhada](analise/dados_derivados/coleta_final/) |

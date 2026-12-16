@@ -22,6 +22,20 @@ O [notebook de comparação por perfil](04_comparacao_por_perfil.ipynb) apresent
 
 Os notebooks 05 a 09 geram as figuras e tabelas a partir dos CSVs existentes. Cada notebook pode ser executado no kernel **Python (CPS820)**, com as funções comuns em `apoio_visualizacoes.py`.
 
+## Notebooks com a alocação confirmada
+
+Os notebooks 10 a 12 usam a [alocação informada pela equipe](../dados_derivados/alocacao.csv) em 16/12/2026, medem as suítes como foram entregues e não usam mutação. A síntese está em [insights.md](../insights.md).
+
+| Notebook | Figuras exportadas |
+| --- | --- |
+| [10 · Alocação e comparação](10_alocacao_e_comparacao.ipynb) | [Cobertura por grupo](figuras/alocacao_cobertura_ramos.png) · [Regras de análise](figuras/alocacao_regras_de_analise.png) · [Diferenças iniciais](figuras/alocacao_diferencas_iniciais.png) |
+| [11 · Processo das sessões](11_processo_das_sessoes.ipynb) | [Fatos das transcrições e cobertura](figuras/processo_fatos_e_cobertura.png) |
+| [12 · O que os testes verificam](12_o_que_os_testes_verificam.ipynb) | [Testes por classe de verificação](figuras/testes_o_que_verificam.png) |
+
+As contas exatas ficam em `estatistica_exata.py`, e os dados e convenções comuns em `apoio_alocacao.py`.
+
+## Ambiente
+
 O ambiente usa Python 3.11, Jupyter Notebook, pandas e Matplotlib. As versões das dependências estão em `uv.lock`.
 
 Para abrir o notebook a partir da raiz do workspace, execute o comando abaixo e selecione `00_carregar_dados.ipynb` com o kernel **Python (CPS820)**.
