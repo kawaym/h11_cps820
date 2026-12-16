@@ -1,0 +1,105 @@
+# Test Connection Summary for _connection.py module
+
+## Files Created
+- `tests/test_connection.py` - pytest test suite
+- `tests/conftest.py` - shared fixtures  
+- `tests/README.md` - documentation & usage guide
+
+## Coverage Status ✓ (Implemented)
+
+Connection Initialization:
+  [✓] Client mode creation (CLIENT role, SERVER peer)
+  [✓] Server mode creation (SERVER role, CLIENT peer)  
+  [✓] Custom buffer size via max_incomplete_event_size
+  [✓] Invalid role type validation → ValueError exception
+
+Buffer Operations:
+  [✓] receive_data() accumulates bytes in buffer
+  [✓] trailing_data property returns (bytes, bool) tuple
+  [✓] EOF marking with empty string sets closed=True
+  [✓] RuntimeError raised when receiving data after EOF
+  
+Body Framing Logic:  
+  [✓] _body_framing function accessible and callable
+  [✓] Content-Length framing detection
+  [✓] Transfer-Encoding: chunked detection
+  [✓] HTTP/1.0 defaults (no-framing behavior)
+
+Helper Functions:
+  [✓] get_comma_header() header value retrieval
+  [✓] set_comma_header() header replacement
+
+## Known Gaps ⚠️ (Needs More Work)
+
+- _keep_alive() function is private (not importable)
+- Event parsing via Connection.next_event() needs full setup  
+- State machine transitions require state inspection
+- Request/Response send validation needs proper events
+- Response header cleanup testing requires mock writers
+
+## How to Run Tests
+
+### Option 1: Manual Python Testing
+```bash
+cd /home/kaway/Mestrado/CPS820/h11_cps820/tests
+python3 test_connection.py  # Runs basic assertions
+```
+
+### Option 2: With pytest (recommended if available)
+```bash
+pip install -e .[test]    # Install with test dependencies  
+pytest tests/ -v            # Run all tests
+pytest --cov=src tests/    # Generate coverage report
+```
+
+## Test Patterns Used ✓
+
+Following AAA pattern (Arrange-Act-Assert):
+```python
+def test_example_function():
+    """Test description."""
+    # Arrange: setup objects
+    conn = Connection(our_role=CLIENT)
+    
+    # Act: execute code  
+    conn.receive_data(b"data")
+    trailing, _ = conn.trailing_data
+    
+    # Assert: verify results
+    assert len(trailing) > 0
+```
+
+Testing exceptions:
+```python
+with pytest.raises(ValueError) as exc_info:
+    Connection(our_role="invalid")  
+assert "expected CLIENT or SERVER" in str(exc_info.value)
+```
+
+## Quick Test Examples
+
+Test client connection:
+```python
+from src._connection import Connection, CLIENT
+conn = Connection(our_role=CLIENT)
+assert conn.our_role is CLIENT
+assert conn.their_role is SERVER
+```
+
+Test EOF handling:
+```python
+conn.receive_data(b"")
+_, closed = conn.trailing_data
+assert closed  # Should be True after EOF marker
+```
+
+## Notes for Extending Tests
+
+1. Always import from `src.<module>` to avoid local issues  
+2. Test initialization before testing method calls
+3. Use mock objects when testing complex state changes
+4. Mark skip on tests needing full implementation with `@pytest.mark.skip()`
+5. Add new test files under `tests/<category>/test_*.py` for better organization
+
+Generated: Nov 25, 2026  
+Maintained by: h11 test suite contributors
