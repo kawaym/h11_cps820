@@ -24,7 +24,7 @@ Os notebooks 05 a 09 geram as figuras e tabelas a partir dos CSVs existentes. Ca
 
 ## Notebooks com a alocação confirmada
 
-Os notebooks 10 a 12 usam a [alocação informada pela equipe](../dados_derivados/alocacao.csv) em 16/12/2026, medem as suítes como foram entregues e não usam mutação. A síntese está em [insights.md](../insights.md).
+Os notebooks 10 a 12 usam a [alocação informada pela equipe](../dados_derivados/alocacao.csv) em 16/12/2026, medem as suítes como foram entregues e não usam mutação. O exp3 fica fora por falta de resposta ao questionário de caracterização. A síntese está em [insights.md](../insights.md).
 
 | Notebook | Figuras exportadas |
 | --- | --- |

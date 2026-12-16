@@ -6,7 +6,7 @@ Nenhuma função supõe distribuição. Todo valor-p é uma contagem sobre reorg
 próprios dados observados.
 """
 from itertools import combinations
-from statistics import mean
+from statistics import fmean as mean
 
 import numpy as np
 import pandas as pd

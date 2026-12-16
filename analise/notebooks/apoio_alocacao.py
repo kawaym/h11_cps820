@@ -27,8 +27,12 @@ ESCALAS = {
 }
 
 
-def carregar_sessoes():
-    """Uma linha por sessão: alocação, processo, medidas das suítes e questionário em níveis."""
+def carregar_sessoes(com_excluidas=False):
+    """Uma linha por sessão em análise: alocação, processo, medidas das suítes e questionário em níveis.
+
+    `com_excluidas=True` inclui o exp3, só para medir o efeito da exclusão. O questionário dele fica
+    vazio: a equipe informou que não houve resposta, embora o CSV traga uma.
+    """
     sessoes = pd.read_csv(DADOS / "alocacao.csv")
     for nome in ("processo_sessoes", "suites_entregues", "caracterizacao_participantes"):
         sessoes = sessoes.merge(pd.read_csv(DADOS / f"{nome}.csv"), on=["execucao_id", "branch"],
@@ -46,7 +50,11 @@ def carregar_sessoes():
 
     for coluna, (_, escala) in ESCALAS.items():
         sessoes[coluna] = sessoes[coluna].map(escala.index)
-    return sessoes.set_index("branch", drop=False)
+    sessoes = sessoes.set_index("branch", drop=False)
+    em_analise = sessoes["na_analise"].eq("sim")
+    if com_excluidas:
+        return sessoes.assign(**{coluna: sessoes[coluna].where(em_analise) for coluna in ESCALAS})
+    return sessoes.loc[em_analise].copy()
 
 
 def pontos(ramos):
