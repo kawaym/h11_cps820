@@ -6,7 +6,7 @@ O [notebook de comparação](01_comparacao_grupos.ipynb) usa a visão geral para
 
 A [versão em dois grupos](02_comparacao_dois_grupos.ipynb) e sua [figura em PNG](figuras/comparacao_dois_grupos.png) reúnem menção e uso declarado no grupo **Com skill (n=5)** e casos sem indício explícito de uso no grupo **Sem skill (n=4)**. A suíte original do h11 aparece em uma faixa própria de referência.
 
-O [notebook de perfis e pareamento](03_perfis_e_pareamento.ipynb) agrupa os dez participantes pelas respostas de caracterização. O [dendrograma](figuras/perfis_participantes.png) apresenta os perfis e a [matriz de distâncias](figuras/distancias_entre_grupos.png) mostra os pares possíveis entre os nove participantes em análise. O pareamento é exploratório e usa os grupos analíticos do notebook 02. A alocação original segue sem registro no CSV.
+O [notebook de perfis e pareamento](03_perfis_e_pareamento.ipynb) agrupa os nove participantes em análise pelas respostas de caracterização. O [dendrograma](figuras/perfis_participantes.png) apresenta os perfis e a [matriz de distâncias](figuras/distancias_entre_grupos.png) mostra os pares possíveis entre eles. O pareamento é exploratório, foi feito depois da coleta e usa os grupos analíticos do notebook 02.
 
 O [notebook de comparação por perfil](04_comparacao_por_perfil.ipynb) apresenta os quatro gráficos com a referência original do h11 para cada recorte de caracterização. As figuras dos [conjuntos A](figuras/comparacao_conjunto_a.png), [B](figuras/comparacao_conjunto_b.png) e [C](figuras/comparacao_conjunto_c.png) usam a mesma escala para cada métrica.
 
