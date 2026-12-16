@@ -1,4 +1,4 @@
-"""Dados e convenções compartilhados pelos notebooks 05 a 09."""
+"""Dados e convenções compartilhados pelos notebooks."""
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -19,10 +19,7 @@ EVIDENCIAS = {
     "Ativação ou uso declarado pelo agente": DECLARADO,
 }
 GRUPOS = [SEM, MENCAO, DECLARADO, REFERENCIA]
-CORES = {SEM: "#376680", MENCAO: "#A45119", DECLARADO: "#087464", REFERENCIA: "#293345"}
-TEXTO = "#202D3D"
-SECUNDARIO = "#526478"
-GRADE = "#DDE4EB"
+CINZA = "#8C8C8C"
 
 
 def carregar():
@@ -62,24 +59,47 @@ def caracterizar(participantes):
     return tabela
 
 
-def titulo(figura, texto, subtitulo, esquerda=0.085):
-    figura.text(esquerda, 0.96, texto, fontsize=21, weight="bold", color=TEXTO, va="top")
-    posicao_subtitulo = 0.96 - max(0.048, 0.36 / figura.get_figheight())
-    figura.text(esquerda, posicao_subtitulo, subtitulo, fontsize=10.5, color=SECUNDARIO, va="top")
+def nova_figura(altura, colunas=1, linhas=1, **opcoes):
+    """Figura na largura de uma página, sóbria e sem título. A descrição fica no texto do notebook."""
+    plt.rcParams.update({"font.family": "serif", "font.serif": ["STIXGeneral", "DejaVu Serif"], "font.size": 10,
+                         "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": .7,
+                         "xtick.major.width": .7, "ytick.major.size": 0, "hatch.linewidth": .5})
+    return plt.subplots(linhas, colunas, figsize=(6.3, altura), **opcoes)
 
 
-def estilo_eixo(eixo, grade="x"):
-    eixo.set_axisbelow(True)
-    eixo.grid(axis=grade, color=GRADE, linewidth=0.8)
-    eixo.spines[["top", "right", "left", "bottom"]].set_visible(False)
-    eixo.tick_params(length=0, pad=6, colors=SECUNDARIO, labelsize=9)
-    eixo.xaxis.label.set_color(TEXTO)
-    eixo.yaxis.label.set_color(TEXTO)
-
-
-def salvar(figura, nome, largura=1100):
+def salvar_figura(figura, nome):
     FIGURAS.mkdir(exist_ok=True)
     caminho = FIGURAS / f"{nome}.png"
-    figura.savefig(caminho, dpi=180, facecolor="white")
+    figura.savefig(caminho, dpi=300, facecolor="white", bbox_inches="tight", pad_inches=.04)
     plt.close(figura)
-    display(Image(filename=str(caminho), width=largura))
+    display(Image(filename=str(caminho), width=760))
+
+
+def paineis_por_grupo(dados, grupos, metricas, nome, escala=None):
+    """Quatro métricas por grupo, com média e mediana. `escala` fixa os eixos quando `dados` é um recorte."""
+    escala = dados if escala is None else escala
+    fig, eixos = nova_figura(6, 2, 2, sharey=True)
+    fig.subplots_adjust(wspace=.1, hspace=.3)
+    contagens = dados["grupo"].value_counts()
+    for eixo, (campo, metrica, percentual) in zip(eixos.flat, metricas, strict=True):
+        maximo = 100 if campo in ("cobertura_ramos_pct", "escore_mutacao_pct") else float(escala[campo].max())
+        for posicao, (grupo, _) in enumerate(grupos):
+            serie = dados.loc[dados["grupo"].eq(grupo)].sort_values("execucao_id")
+            n = len(serie)
+            if n > 1:
+                eixo.vlines(serie[campo].median(), posicao - .34, posicao + .34, color=CINZA, linewidth=1.2, zorder=1)
+                eixo.scatter(serie[campo].mean(), posicao + .4, s=20, marker="s", facecolor="white",
+                             edgecolor="black", linewidth=.8, zorder=4)
+            for indice, (rotulo, valor) in enumerate(zip(serie["rotulo"], serie[campo], strict=True)):
+                y = posicao if n == 1 else posicao - .3 + .56 * indice / (n - 1)
+                eixo.scatter(valor, y, s=16, color="black", marker="D" if grupo == "referencia" else "o", zorder=3)
+                borda = valor > .8 * maximo
+                eixo.annotate(rotulo, (valor, y), xytext=(-4 if borda else 4, 0), textcoords="offset points",
+                              fontsize=7.5, ha="right" if borda else "left", va="center",
+                              zorder=5)
+        for divisoria in range(len(grupos) - 1):
+            eixo.axhline(divisoria + .5, color=CINZA, linewidth=.4)
+        eixo.set(xlim=(-.04 * maximo, 1.06 * maximo), ylim=(len(grupos) - .5, -.5),
+                 xlabel=metrica + (" (%)" if percentual else ""))
+        eixo.set_yticks(range(len(grupos)), [f"{rotulo} ({contagens.get(grupo, 0)})" for grupo, rotulo in grupos])
+    salvar_figura(fig, nome)
