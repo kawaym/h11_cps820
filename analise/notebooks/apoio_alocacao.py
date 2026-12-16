@@ -1,10 +1,12 @@
 """Dados e convenções dos notebooks 10 a 12, que usam a alocação confirmada pela equipe."""
+from IPython.display import Image, display
+import matplotlib.pyplot as plt
 import pandas as pd
 
-from apoio_visualizacoes import DADOS
+from apoio_visualizacoes import DADOS, FIGURAS
 
 COM, CONTROLE = "Com skill", "Controle"
-CORES_GRUPO = {COM: "#B85A1E", CONTROLE: "#2F6DA8"}
+CINZA = "#8C8C8C"
 RAMOS = 82
 
 # Respostas do questionário em ordem crescente, como no formulário.
@@ -57,3 +59,18 @@ def pontos(ramos):
 def numero(valor, casas=1, sinal=False):
     """Número no formato brasileiro, com o sinal de menos tipográfico."""
     return f"{valor:{'+' if sinal else ''}.{casas}f}".replace(".", ",").replace("-", "−")
+
+
+def nova_figura(altura, colunas=1, **opcoes):
+    """Figura na largura de uma página, sóbria e sem título. A descrição fica no texto do notebook."""
+    plt.rcParams.update({"font.family": "serif", "font.serif": ["STIXGeneral", "DejaVu Serif"], "font.size": 10,
+                         "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": .7,
+                         "xtick.major.width": .7, "ytick.major.size": 0, "hatch.linewidth": .5})
+    return plt.subplots(1, colunas, figsize=(6.3, altura), **opcoes)
+
+
+def salvar_figura(figura, nome):
+    caminho = FIGURAS / f"{nome}.png"
+    figura.savefig(caminho, dpi=300, facecolor="white", bbox_inches="tight", pad_inches=.04)
+    plt.close(figura)
+    display(Image(filename=str(caminho), width=760))
