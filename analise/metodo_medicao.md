@@ -18,7 +18,7 @@ As correções foram feitas depois das sessões, por decisão dos pesquisadores.
 - **Coleta.** Duas suítes não chegavam a rodar, uma por erro de sintaxe e outra por erro de importação. Foi feita só a mudança mínima para o pytest iniciar.
 - **Exclusão.** Os 33 testes que falhavam foram classificados como inválidos, porque o defeito estava no próprio teste, e saíram da execução. Reescrevê-los mudaria o que a sessão produziu.
 
-As versões corrigidas não fazem parte deste repositório. Em `experimentos/` estão as suítes originais.
+Em `experimentos/` estão as suítes originais. As correções estão descritas nas [notas do pesquisador](../analises_usuario.md), e as falhas, na [classificação teste a teste](classificacao_falhas_suites.md). Os dados medidos estão em [dados_derivados/coleta_final](dados_derivados/coleta_final/README.md).
 
 ### Critérios
 

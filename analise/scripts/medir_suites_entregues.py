@@ -8,7 +8,7 @@ ramos de `h11.Connection` e classifica cada teste pela leitura do código (AST).
     suites_entregues.csv   uma linha por sessão
     testes_entregues.csv   uma linha por função de teste
 
-Os dois arquivos têm resultados por sessão e ficam fora do git. Uso, na raiz do repositório:
+Uso, na raiz do repositório:
 
     uv run --no-project --python 3.11 --with pytest==9.2.0 --with coverage==7.18.0 \
         python analise/scripts/medir_suites_entregues.py

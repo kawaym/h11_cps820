@@ -1,0 +1,301 @@
+execucao_id,branch,arquivo,classe,teste,linha,resultado,verifica,corpo_vazio,usa_h11,membro_no_nome,usa_membro_do_nome
+E01,exp1,tests/teste.py,NA,test_parse_simple_get_request,11,aprovado,comportamento,não,sim,NA,NA
+E01,exp1,tests/teste.py,NA,test_parse_post_with_body,29,aprovado,comportamento,não,sim,NA,NA
+E01,exp1,tests/teste.py,NA,test_send_informational_response_100,43,aprovado,comportamento,não,sim,send,sim
+E01,exp1,tests/teste.py,NA,test_informational_response_must_be_in_range_100_to_200,61,aprovado,objeto_novo,não,sim,NA,NA
+E01,exp1,tests/teste.py,NA,test_informational_response_with_invalid_status_raises_error,71,aprovado,comportamento,não,sim,NA,NA
+E01,exp1,tests/teste.py,NA,test_response_status_code_validation,80,aprovado,objeto_novo,não,sim,NA,NA
+E01,exp1,tests/teste.py,NA,test_response_with_invalid_status_code_raises_error,86,aprovado,comportamento,não,sim,NA,NA
+E02,exp2,tests/test_connection.py,NA,test_init_with_server_role,30,aprovado,objeto_novo,não,sim,NA,NA
+E02,exp2,tests/test_connection.py,NA,test_init_with_client_role,38,aprovado,objeto_novo,não,sim,NA,NA
+E02,exp2,tests/test_connection.py,NA,test_init_invalid_role,46,aprovado,comportamento,não,sim,NA,NA
+E02,exp2,tests/test_connection.py,NA,test_init_creates_all_attributes,56,aprovado,objeto_novo,não,sim,NA,NA
+E02,exp2,tests/test_connection.py,NA,test_init_max_incomplete_event_size_default,81,aprovado,objeto_novo,não,sim,NA,NA
+E02,exp2,tests/test_connection.py,NA,test_init_max_incomplete_event_size_custom,87,aprovado,objeto_novo,não,sim,NA,NA
+E02,exp2,tests/test_connection.py,NA,test_init_max_incomplete_event_size_zero,94,aprovado,objeto_novo,não,sim,NA,NA
+E02,exp2,tests/test_connection.py,NA,test_init_max_incomplete_event_size_negative,102,aprovado,objeto_novo,não,sim,NA,NA
+E02,exp2,tests/test_connection.py,NA,test_init_max_incomplete_event_size_huge,110,aprovado,objeto_novo,não,sim,NA,NA
+E02,exp2,tests/test_connection.py,NA,test_init_role_none,118,aprovado,comportamento,não,sim,NA,NA
+E02,exp2,tests/test_connection.py,NA,test_init_role_empty_string,128,aprovado,comportamento,não,sim,NA,NA
+E02,exp2,tests/test_connection.py,NA,test_init_role_boolean,138,aprovado,comportamento,não,sim,NA,NA
+E02,exp2,tests/test_connection.py,NA,test_init_role_integer,147,aprovado,comportamento,não,sim,NA,NA
+E02,exp2,tests/test_connection.py,NA,test_init_max_incomplete_event_size_extremely_negative,156,aprovado,objeto_novo,não,sim,NA,NA
+E02,exp2,tests/test_connection.py,NA,test_states_property,168,aprovado,objeto_novo,não,sim,states,sim
+E02,exp2,tests/test_connection.py,NA,test_our_state_property,176,aprovado,objeto_novo,não,sim,our_state,sim
+E02,exp2,tests/test_connection.py,NA,test_their_state_property,184,aprovado,objeto_novo,não,sim,their_state,sim
+E02,exp2,tests/test_connection.py,NA,test_receive_data_basic,193,aprovado,comportamento,não,sim,receive_data,sim
+E02,exp2,tests/test_connection.py,NA,test_receive_data_eof_flag,201,aprovado,comportamento,não,sim,receive_data,sim
+E02,exp2,tests/test_connection.py,NA,test_trailing_data_tuple,210,aprovado,objeto_novo,não,sim,trailing_data,sim
+E02,exp2,tests/test_connection.py,NA,test_receive_data_after_eof_raises,219,aprovado,comportamento,não,sim,receive_data,sim
+E02,exp2,tests/test_connection.py,NA,test_next_event_requires_full_request,236,aprovado,nada,não,sim,next_event,sim
+E02,exp2,tests/test_connection.py,NA,test_next_event_with_http_version,250,aprovado,existencia,não,sim,next_event,não
+E02,exp2,tests/test_connection.py,NA,test_receive_data_very_large_chunk,263,aprovado,nada,não,sim,receive_data,sim
+E02,exp2,tests/test_connection.py,NA,test_send_connectionclosed_returns_none,284,falhou,comportamento,não,sim,send,sim
+E02,exp2,tests/test_connection.py,NA,test_send_with_data_passthrough_exists,428,aprovado,existencia,não,sim,send_with_data_passthrough,não
+E02,exp2,tests/test_connection.py,NA,test_send_failed_exists_and_callable,303,aprovado,nada,não,sim,send_failed,sim
+E02,exp2,tests/test_connection.py,NA,test_start_next_cycle_method_exists,315,aprovado,nada,não,sim,start_next_cycle,sim
+E02,exp2,tests/test_connection.py,NA,test_receive_data_multiple_small_chunks,327,aprovado,nada,não,sim,receive_data,sim
+E02,exp2,tests/test_connection.py,NA,test_receive_data_empty_after_eof_twice,340,aprovado,nada,não,sim,receive_data,sim
+E02,exp2,tests/test_connection.py,NA,test_receive_data_bytes_vs_bytearray,354,aprovado,nada,não,sim,receive_data,sim
+E02,exp2,tests/test_connection.py,NA,test_receive_data_unicode_encoded,366,aprovado,nada,não,sim,receive_data,sim
+E02,exp2,tests/test_connection.py,NA,test_receive_data_zero_length_buffer,375,aprovado,objeto_novo,não,sim,receive_data,não
+E02,exp2,tests/test_connection.py,NA,test_receive_data_over_default_max_size,385,falhou,nada,não,sim,receive_data,sim
+E02,exp2,tests/test_connection.py,NA,test_start_next_cycle_exists,407,aprovado,existencia,não,sim,start_next_cycle,sim
+E02,exp2,tests/test_connection.py,NA,test_send_method_basic,421,aprovado,existencia,não,sim,send,não
+E02,exp2,tests/test_connection.py,NA,test_send_failed_exists,435,aprovado,existencia,não,sim,send_failed,não
+E04,exp4,tests/test_connection.py,NA,test_connection_module_imports,55,não executou,objeto_novo,não,sim,NA,NA
+E04,exp4,tests/test_connection.py,NA,test_client_connection_initialization,68,não executou,objeto_novo,não,sim,NA,NA
+E04,exp4,tests/test_connection.py,NA,test_server_connection_initialization,79,não executou,objeto_novo,não,sim,NA,NA
+E04,exp4,tests/test_connection.py,NA,test_custom_buffer_size_configuration,90,não executou,objeto_novo,não,sim,NA,NA
+E04,exp4,tests/test_connection.py,NA,test_invalid_connection_role_raises_value_error,98,não executou,comportamento,não,sim,NA,NA
+E04,exp4,tests/test_connection.py,NA,test_receive_data_accumulates_bytes,108,não executou,comportamento,não,sim,receive_data,sim
+E04,exp4,tests/test_connection.py,NA,test_trailing_data_property_structure,126,não executou,objeto_novo,não,sim,trailing_data,sim
+E04,exp4,tests/test_connection.py,NA,test_eof_marker_sets_closed_flag,137,não executou,comportamento,não,sim,NA,NA
+E04,exp4,tests/test_connection.py,NA,test_receive_data_after_eof_raises_runtime_error,152,não executou,comportamento,não,sim,receive_data,sim
+E04,exp4,tests/test_connection.py,NA,test_multiple_eof_markers_are_idempotent,164,não executou,comportamento,não,sim,NA,NA
+E04,exp4,tests/test_connection.py,NA,test_body_framing_with_content_length,183,não executou,comportamento,não,sim,NA,NA
+E04,exp4,tests/test_connection.py,NA,test_body_framing_http_10_defaults,196,não executou,nada,não,sim,NA,NA
+E04,exp4,tests/test_connection.py,NA,test_body_framing_head_request,208,não executou,comportamento,não,sim,NA,NA
+E04,exp4,tests/test_connection.py,NA,test_body_framing_function_exists,222,não executou,existencia,não,sim,NA,NA
+E04,exp4,tests/test_connection.py,NA,test_get_comma_header_with_single_value,234,não executou,nada,sim,sim,NA,NA
+E04,exp4,tests/test_connection.py,NA,test_set_comma_header_replaces_values,240,não executou,nada,sim,sim,NA,NA
+E04,exp4,tests/test_connection.py,NA,test_connection_states_property,250,não executou,objeto_novo,não,sim,states,sim
+E04,exp4,tests/test_connection.py,NA,test_start_next_cycle_with_done_states,260,não executou,nada,sim,sim,start_next_cycle,não
+E04,exp4,tests/test_connection.py,NA,test_local_protocol_error_on_invalid_send,270,não executou,nada,sim,sim,send,não
+E04,exp4,tests/test_connection.py,NA,test_remote_protocol_error_on_misbehavior,276,não executou,nada,sim,sim,NA,NA
+E05,exp5,tests/test_connection.py,TestBodyFraming,test_body_framing_204_response,25,não executou,comportamento,não,sim,NA,NA
+E05,exp5,tests/test_connection.py,TestBodyFraming,test_body_framing_304_response,38,não executou,comportamento,não,sim,NA,NA
+E05,exp5,tests/test_connection.py,TestBodyFraming,test_body_framing_head_method,51,não executou,comportamento,não,sim,NA,NA
+E05,exp5,tests/test_connection.py,TestBodyFraming,test_body_framing_chunked,64,não executou,comportamento,não,sim,NA,NA
+E05,exp5,tests/test_connection.py,TestBodyFraming,test_body_framing_content_length,76,não executou,comportamento,não,sim,NA,NA
+E05,exp5,tests/test_connection.py,TestBodyFraming,test_body_framing_http_10_default,88,não executou,comportamento,não,sim,NA,NA
+E05,exp5,tests/test_connection.py,TestKeepAlive,test_keep_alive_with_close_header,104,não executou,comportamento,não,sim,NA,NA
+E05,exp5,tests/test_connection.py,TestKeepAlive,test_keep_alive_with_keep_alive_header,114,não executou,comportamento,não,sim,NA,NA
+E05,exp5,tests/test_connection.py,TestKeepAlive,test_keep_alive_http_10_without_header,124,não executou,comportamento,não,sim,NA,NA
+E05,exp5,tests/test_connection.py,TestKeepAlive,test_keep_alive_http_11_default,133,não executou,comportamento,não,sim,NA,NA
+E05,exp5,tests/test_connection.py,TestKeepAlive,test_keep_alive_close_header_with_http_10,142,não executou,comportamento,não,sim,NA,NA
+E05,exp5,tests/test_connection.py,TestConnectionInit,test_client_role,155,não executou,objeto_novo,não,sim,NA,NA
+E05,exp5,tests/test_connection.py,TestConnectionInit,test_server_role,164,não executou,objeto_novo,não,sim,NA,NA
+E05,exp5,tests/test_connection.py,TestConnectionInit,test_max_incomplete_event_size_default,170,não executou,objeto_novo,não,sim,NA,NA
+E05,exp5,tests/test_connection.py,TestConnectionInit,test_max_incomplete_event_size_custom,177,não executou,objeto_novo,não,sim,NA,NA
+E05,exp5,tests/test_connection.py,TestConnectionInit,test_invalid_role_raises_value_error,183,não executou,comportamento,não,sim,NA,NA
+E05,exp5,tests/test_connection.py,TestStartNextCycle,test_start_next_cycle_from_idle,206,não executou,nada,não,sim,start_next_cycle,sim
+E05,exp5,tests/test_connection.py,TestStartNextCycle,test_start_next_cycle_updates_states,216,não executou,nada,não,sim,start_next_cycle,sim
+E05,exp5,tests/test_connection.py,TestStartNextCycle,test_start_next_cycle_resets_request_method,226,não executou,comportamento,não,sim,start_next_cycle,sim
+E05,exp5,tests/test_connection.py,TestReceiveData,test_receive_buffer_with_text,248,não executou,comportamento,não,sim,NA,NA
+E05,exp5,tests/test_connection.py,TestReceiveData,test_receive_buffer_empty_string_close,260,não executou,comportamento,não,sim,NA,NA
+E05,exp5,tests/test_connection.py,TestReceiveData,test_receive_buffer_multiple_empty_strings,268,não executou,comportamento,não,sim,NA,NA
+E05,exp5,tests/test_connection.py,TestReceiveData,test_receive_buffer_close_then_more_data_raises_runtime_error,278,não executou,comportamento,não,sim,NA,NA
+E05,exp5,tests/test_connection.py,TestNextEvent,test_trailing_data_empty_after_init,301,não executou,objeto_novo,não,sim,trailing_data,sim
+E05,exp5,tests/test_connection.py,TestNextEvent,test_trailing_data_after_receive,309,não executou,comportamento,não,sim,trailing_data,sim
+E05,exp5,tests/test_connection.py,TestNextEvent,test_next_event_protocol_error_raised,322,não executou,comportamento,não,sim,next_event,sim
+E05,exp5,tests/test_connection.py,TestSend,test_send_request_returns_bytes,352,não executou,comportamento,não,sim,send,sim
+E05,exp5,tests/test_connection.py,TestSend,test_send_connection_closed_returns_none,364,não executou,comportamento,não,sim,send,sim
+E05,exp5,tests/test_connection.py,TestSendFailed,test_send_failed_changes_our_state_to_error,379,não executou,nada,não,sim,send_failed,sim
+E05,exp5,tests/test_connection.py,TestGetIOObject,test_get_io_object_returns_reader,409,não executou,existencia,não,sim,NA,NA
+E05,exp5,tests/test_connection_unitario.py,TestKeepAlive,test_keep_alive_close_header,93,não executou,comportamento,não,não,NA,NA
+E05,exp5,tests/test_connection_unitario.py,TestKeepAlive,test_keep_alive_http_10_without_header,103,não executou,comportamento,não,não,NA,NA
+E05,exp5,tests/test_connection_unitario.py,TestKeepAlive,test_keep_alive_http_11_default,113,não executou,comportamento,não,não,NA,NA
+E05,exp5,tests/test_connection_unitario.py,TestBodyFraming,test_body_framing_204_response,127,não executou,comportamento,não,não,NA,NA
+E05,exp5,tests/test_connection_unitario.py,TestConnectionInit,test_create_connection_client_role,141,não executou,objeto_novo,não,não,NA,NA
+E05,exp5,tests/test_connection_unitario.py,TestConnectionInit,test_create_connection_server_role,151,não executou,objeto_novo,não,não,NA,NA
+E05,exp5,tests/test_connection_unitario.py,TestConnectionInit,test_max_incomplete_event_size_default,161,não executou,objeto_novo,não,não,NA,NA
+E05,exp5,tests/test_connection_unitario.py,TestSend,test_send_request_returns_bytes,172,não executou,objeto_novo,não,não,send,não
+E05,exp5,tests/test_connection_unitario.py,TestSend,test_connection_closed_returns_none,181,não executou,objeto_novo,não,não,NA,NA
+E05,exp5,tests/test_connection_unitario.py,TestReceiveData,test_receive_buffer_with_text,194,não executou,objeto_novo,não,não,NA,NA
+E05,exp5,tests/test_connection_unitario.py,TestReceiveData,test_receive_buffer_empty_string_close,201,não executou,objeto_novo,não,não,NA,NA
+E05,exp5,tests/test_connection_unitario.py,TestConstants,test_needs_data_sentinel_exists,212,não executou,existencia,não,não,NA,NA
+E05,exp5,tests/test_connection_unitario.py,TestConstants,test_paused_sentinel_exists,219,não executou,existencia,não,não,NA,NA
+E05,exp5,tests/test_connection_unitario.py,TestHeaderUtilities,test_has_expect_100_continue,230,não executou,objeto_novo,não,não,NA,NA
+E05,exp5,tests/test_connection_unitario.py,TestConnectionMethods,test_start_next_cycle_resets_our_state,243,não executou,nada,não,não,start_next_cycle,não
+E05,exp5,tests/test_connection_unitario.py,TestConnectionMethods,test_send_failed_changes_our_state,253,não executou,objeto_novo,não,não,send_failed,não
+E05,exp5,tests/test_connection_unitario.py,TestReceiveDataBuffer,test_receive_buffer_multiple_empty_strings,265,não executou,objeto_novo,não,não,NA,NA
+E05,exp5,tests/test_connection_unitario.py,TestReceiveDataBuffer,test_trailing_data_empty_after_init,273,não executou,objeto_novo,não,não,trailing_data,não
+E05,exp5,tests/test_connection_unitario_final.py,TestKeepAlive,test_close_header_disabled,45,não executou,objeto_novo,não,não,NA,NA
+E05,exp5,tests/test_connection_unitario_final.py,TestKeepAlive,test_http_10_default_close,52,não executou,objeto_novo,não,não,NA,NA
+E05,exp5,tests/test_connection_unitario_final.py,TestKeepAlive,test_http_11_default_keep_alive,59,não executou,objeto_novo,não,não,NA,NA
+E05,exp5,tests/test_connection_unitario_final.py,TestBodyFraming,test_204_response_has_zero_length,70,não executou,objeto_novo,não,não,NA,NA
+E05,exp5,tests/test_connection_unitario_final.py,TestBodyFraming,test_head_method_content_length,77,não executou,objeto_novo,não,não,NA,NA
+E05,exp5,tests/test_connection_unitario_final.py,TestBodyFraming,test_chunked_encoding_present,84,não executou,objeto_novo,não,não,NA,NA
+E05,exp5,tests/test_connection_unitario_final.py,TestBodyFraming,test_content_length_exists,91,não executou,objeto_novo,não,não,NA,NA
+E05,exp5,tests/test_connection_unitario_final.py,TestConnectionInit,test_client_connection,102,não executou,objeto_novo,não,não,NA,NA
+E05,exp5,tests/test_connection_unitario_final.py,TestConnectionInit,test_server_connection,111,não executou,objeto_novo,não,não,NA,NA
+E05,exp5,tests/test_connection_unitario_final.py,TestConnectionInit,test_default_buffer_size,120,não executou,objeto_novo,não,não,NA,NA
+E05,exp5,tests/test_connection_unitario_final.py,TestStartNextCycle,test_maintains_idle_state,131,não executou,objeto_novo,não,não,NA,NA
+E05,exp5,tests/test_connection_unitario_final.py,TestStartNextCycle,test_resets_request_method,138,não executou,objeto_novo,não,não,NA,NA
+E05,exp5,tests/test_connection_unitario_final.py,TestReceiveData,test_receive_some_data,149,não executou,objeto_novo,não,não,NA,NA
+E05,exp5,tests/test_connection_unitario_final.py,TestReceiveData,test_empty_string_closes,156,não executou,objeto_novo,não,não,NA,NA
+E05,exp5,tests/test_connection_unitario_final.py,TestNextEvent,test_returns_event_after_init,167,não executou,existencia,não,não,NA,NA
+E05,exp5,tests/test_connection_unitario_final.py,TestNextEvent,test_trailing_data_empty,174,não executou,objeto_novo,não,não,trailing_data,não
+E05,exp5,tests/test_connection_unitario_final.py,TestSend,test_send_returns_bytes,185,não executou,objeto_novo,não,não,send,não
+E05,exp5,tests/test_connection_unitario_final.py,TestSend,test_close_returns_none,192,não executou,objeto_novo,não,não,NA,NA
+E05,exp5,tests/test_connection_unitario_final.py,TestSendFailed,test_sets_error_state,204,não executou,objeto_novo,não,não,NA,NA
+E05,exp5,tests/test_connection_unitario_final.py,TestGetIOObject,test_returns_callable,215,não executou,objeto_novo,não,não,NA,NA
+E05,exp5,tests/test_connection_unitario_final.py,TestConstants,test_needs_data_exists,226,não executou,existencia,não,não,NA,NA
+E05,exp5,tests/test_connection_unitario_final.py,TestConstants,test_paused_sentinel_exists,233,não executou,existencia,não,não,NA,NA
+E05,exp5,tests/test_connection_unitario_final.py,TestHeaderUtilities,test_has_expect_header,244,não executou,objeto_novo,não,não,NA,NA
+E05,exp5,tests/test_connection_unitario_final.py,TestEdgeCases,test_close_and_http_10,255,não executou,objeto_novo,não,não,NA,NA
+E05,exp5,tests/test_connection_unitario_final.py,TestEdgeCases,test_runtime_error_when_closed,263,não executou,objeto_novo,não,não,NA,NA
+E06,exp6,tests/test_connection_complete.py,TestConnectionInit,test_init_as_server,17,aprovado,objeto_novo,não,sim,NA,NA
+E06,exp6,tests/test_connection_complete.py,TestConnectionInit,test_init_as_client,23,aprovado,objeto_novo,não,sim,NA,NA
+E06,exp6,tests/test_connection_complete.py,TestConnectionInit,test_init_default_max_size,29,aprovado,existencia,não,sim,NA,NA
+E06,exp6,tests/test_connection_complete.py,TestSendResponse,test_send_200_ok,42,aprovado,comportamento,não,sim,send,sim
+E06,exp6,tests/test_connection_complete.py,TestSendResponse,test_send_404_not_found,56,aprovado,comportamento,não,sim,send,sim
+E06,exp6,tests/test_connection_complete.py,TestSendResponse,test_send_100_continue,72,falhou,comportamento,não,sim,send,sim
+E06,exp6,tests/test_connection_complete.py,TestKeepAliveAndCycle,test_cannot_start_cycle_when_idle,90,aprovado,comportamento,não,sim,NA,NA
+E06,exp6,tests/test_connection_complete.py,TestKeepAliveAndCycle,test_state_changes_after_request_response_cycle,97,falhou,nada,não,sim,NA,NA
+E06,exp6,tests/test_connection_complete.py,TestTrailingData,test_trailing_data_empty_after_init,124,aprovado,nada,não,sim,trailing_data,sim
+E06,exp6,tests/test_connection_complete.py,TestErrorHandling,test_send_failed_exists,136,aprovado,existencia,não,sim,send_failed,não
+E06,exp6,tests/test_connection_final.py,TestConnectionInit,test_init_as_server,42,aprovado,objeto_novo,não,sim,NA,NA
+E06,exp6,tests/test_connection_final.py,TestConnectionInit,test_init_as_client,48,aprovado,objeto_novo,não,sim,NA,NA
+E06,exp6,tests/test_connection_final.py,TestDefaultBufferSize,test_default_max_size_set,58,aprovado,existencia,não,sim,NA,NA
+E06,exp6,tests/test_connection_final.py,TestSendResponses,test_send_response_200,67,aprovado,comportamento,não,sim,send,sim
+E06,exp6,tests/test_connection_final.py,TestSendResponses,test_send_response_404,81,aprovado,comportamento,não,sim,send,sim
+E06,exp6,tests/test_connection_final.py,TestSendResponses,test_send_204_no_content,92,aprovado,comportamento,não,sim,send,sim
+E06,exp6,tests/test_connection_final.py,TestTrailingData,test_trailing_data_initially_empty,109,aprovado,objeto_novo,não,sim,trailing_data,sim
+E06,exp6,tests/test_connection_final.py,TestServerHappyPath,test_server_receives_and_returns_response,124,aprovado,objeto_novo,não,sim,NA,NA
+E06,exp6,tests/test_connection_final.py,TestKeepAlive,test_start_next_cycle_in_idle_raises,142,aprovado,comportamento,não,sim,start_next_cycle,sim
+E06,exp6,tests/test_connection_final.py,TestPublicAPI,test_send_method_exists,155,aprovado,existencia,não,sim,send,não
+E06,exp6,tests/test_connection_final.py,TestPublicAPI,test_receive_data_method_exists,158,aprovado,existencia,não,sim,receive_data,não
+E06,exp6,tests/test_connection_final.py,TestPublicAPI,test_start_next_cycle_method_exists,161,aprovado,existencia,não,sim,start_next_cycle,não
+E06,exp6,tests/test_connection_final.py,TestPublicAPI,test_send_failed_method_exists,164,aprovado,existencia,não,sim,send_failed,não
+E06,exp6,tests/test_connection_final.py,TestPublicAPI,test_trailing_data_property_exists,167,aprovado,existencia,não,sim,trailing_data,não
+E06,exp6,tests/test_connection_final.py,TestEOFHandling,test_receive_data_eof_first_call_ok,177,aprovado,nada,não,sim,receive_data,sim
+E06,exp6,tests/test_connection_final.py,TestEOFHandling,test_receive_data_repetitive_eof_is_idempotent,183,aprovado,nada,não,sim,receive_data,sim
+E06,exp6,tests/test_connection_final.py,TestIntegrationWithSockets,test_send_get_request_with_close_connection,238,aprovado,comportamento,não,sim,send,sim
+E06,exp6,tests/test_connection_final.py,TestLocalProtocolErrorCases,test_cannot_send_when_connection_error,258,aprovado,existencia,não,sim,send,não
+E06,exp6,tests/test_connection_fixed.py,TestConnectionInit,test_init_as_server,39,aprovado,objeto_novo,não,sim,NA,NA
+E06,exp6,tests/test_connection_fixed.py,TestConnectionInit,test_init_as_client,49,aprovado,objeto_novo,não,sim,NA,NA
+E06,exp6,tests/test_connection_fixed.py,TestDefaultBufferSize,test_default_max_size_set,63,aprovado,objeto_novo,não,sim,NA,NA
+E06,exp6,tests/test_connection_fixed.py,TestSendResponses,test_send_response_200,83,aprovado,comportamento,não,sim,send,sim
+E06,exp6,tests/test_connection_fixed.py,TestSendResponses,test_send_response_404,107,aprovado,comportamento,não,sim,send,sim
+E06,exp6,tests/test_connection_fixed.py,TestSendResponses,test_send_204_no_content,130,aprovado,comportamento,não,sim,send,sim
+E06,exp6,tests/test_connection_fixed.py,TestSendResponses,test_send_302_redirect,153,aprovado,comportamento,não,sim,send,sim
+E06,exp6,tests/test_connection_fixed.py,TestTrailingData,test_trailing_data_initially_empty,180,aprovado,objeto_novo,não,sim,trailing_data,sim
+E06,exp6,tests/test_connection_fixed.py,TestReceiveDataIdempotent,test_receive_data_eof_idempotent,202,aprovado,comportamento,não,sim,receive_data,sim
+E06,exp6,tests/test_connection_fixed.py,TestServerHappyPath,test_server_sends_response_to_request,228,falhou,comportamento,não,sim,NA,NA
+E06,exp6,tests/test_connection_fixed.py,TestServerHappyPath,test_server_idle_state_ready_accept_request,267,aprovado,objeto_novo,não,sim,NA,NA
+E06,exp6,tests/test_connection_fixed.py,TestKeepAlive,test_start_next_cycle_in_idle_raises,283,aprovado,nada,não,sim,start_next_cycle,sim
+E06,exp6,tests/test_connection_fixed.py,TestSendMethod,test_send_method_exists_and_callable,306,aprovado,existencia,não,sim,send,não
+E06,exp6,tests/test_connection_fixed.py,TestSendMethod,test_send_changes_our_role_state_machine,309,aprovado,nada,não,sim,send,sim
+E06,exp6,tests/test_connection_fixed.py,TestPublicAPIMethods,test_send_method_exists,340,aprovado,existencia,não,sim,send,não
+E06,exp6,tests/test_connection_fixed.py,TestPublicAPIMethods,test_receive_data_method_exists,343,aprovado,existencia,não,sim,receive_data,não
+E06,exp6,tests/test_connection_fixed.py,TestPublicAPIMethods,test_start_next_cycle_method_exists,346,aprovado,existencia,não,sim,start_next_cycle,não
+E06,exp6,tests/test_connection_fixed.py,TestPublicAPIMethods,test_send_failed_method_exists,349,aprovado,existencia,não,sim,send_failed,não
+E06,exp6,tests/test_connection_fixed.py,TestPublicAPIMethods,test_trailing_data_property_exists,352,aprovado,existencia,não,sim,trailing_data,não
+E06,exp6,tests/test_connection_fixed.py,TestEOFHandling,test_receive_data_eof_first_call_ok,362,aprovado,nada,não,sim,receive_data,sim
+E06,exp6,tests/test_connection_fixed.py,TestLocalProtocolErrorCases,test_send_failed_sets_our_state_to_error,377,aprovado,objeto_novo,não,sim,send_failed,não
+E07,exp7,tests/test_connection.py,NA,test_states_property_initial_state,17,aprovado,objeto_novo,não,sim,states,sim
+E07,exp7,tests/test_connection.py,NA,test_states_property_server_initial,35,aprovado,objeto_novo,não,sim,states,sim
+E07,exp7,tests/test_connection.py,NA,test_states_client_role_our_state_vs_their,48,aprovado,objeto_novo,não,sim,our_state,não
+E07,exp7,tests/test_connection.py,NA,test_states_server_role_our_state_vs_their,61,aprovado,objeto_novo,não,sim,our_state,não
+E07,exp7,tests/test_connection.py,NA,test_property_name_is_states,74,aprovado,objeto_novo,não,sim,states,sim
+E07,exp7,tests/test_connection.py,NA,test_states_reflects_transition_after_send,95,aprovado,objeto_novo,não,sim,states,sim
+E07,exp7,tests/test_connection.py,NA,test_states_enters_error_on_exception,119,aprovado,objeto_novo,não,sim,states,sim
+E07,exp7,tests/test_connection.py,NA,test_states_handles_must_close_transition,134,aprovado,objeto_novo,não,sim,states,sim
+E07,exp7,tests/test_connection.py,NA,test_connection_roles_are_distinct,150,aprovado,objeto_novo,não,sim,NA,NA
+E07,exp7,tests/test_connection.py,NA,test_states_initializes_correctly_with_default_buffer_size,171,aprovado,objeto_novo,não,sim,states,sim
+E07,exp7,tests/test_connection.py,NA,test_states_handles_must_close_transition_enum_available,185,aprovado,objeto_novo,não,sim,states,sim
+E07,exp7,tests/test_connection.py,NA,test_connection_can_be_created_with_both_roles,200,aprovado,existencia,não,sim,NA,NA
+E07,exp7,tests/test_connection.py,NA,test_states_dict_has_consistent_structure,215,aprovado,objeto_novo,não,sim,states,sim
+E07,exp7,tests/test_connection.py,NA,test_connection_states_changes_after_role_assignment,230,aprovado,objeto_novo,não,sim,states,não
+E07,exp7,tests/test_connection.py,NA,test_edge_case_states_dict_empty_not_possible,242,aprovado,objeto_novo,não,sim,states,sim
+E07,exp7,tests/test_connection.py,NA,test_states_property_is_readonly_like,256,aprovado,objeto_novo,não,sim,states,sim
+E07,exp7,tests/test_connection_complete.py,NA,test_init_client_role,35,aprovado,objeto_novo,não,sim,NA,NA
+E07,exp7,tests/test_connection_complete.py,NA,test_init_server_role,41,aprovado,objeto_novo,não,sim,NA,NA
+E07,exp7,tests/test_connection_complete.py,NA,test_states_initial_dict_structure,51,aprovado,objeto_novo,não,sim,states,sim
+E07,exp7,tests/test_connection_complete.py,NA,test_states_both_idle_initial,58,aprovado,objeto_novo,não,sim,states,sim
+E07,exp7,tests/test_connection_complete.py,NA,test_our_state_initial_idel,70,aprovado,objeto_novo,não,sim,our_state,sim
+E07,exp7,tests/test_connection_complete.py,NA,test_their_state_property_accessible,76,aprovado,objeto_novo,não,sim,their_state,sim
+E07,exp7,tests/test_connection_complete.py,NA,test_they_are_waiting_for_100_continue_initial_false,87,aprovado,objeto_novo,não,sim,they_are_waiting_for_100_continue,sim
+E07,exp7,tests/test_connection_complete.py,NA,test_they_are_waiting_for_100_continue_server_mode,93,aprovado,objeto_novo,não,sim,they_are_waiting_for_100_continue,sim
+E07,exp7,tests/test_connection_complete.py,NA,test_start_next_cycle_initial_state,103,aprovado,existencia,não,sim,start_next_cycle,não
+E07,exp7,tests/test_connection_complete.py,NA,test_start_next_cycle_in_idle_state,109,aprovado,objeto_novo,não,sim,start_next_cycle,não
+E07,exp7,tests/test_connection_complete.py,NA,test_receive_data_empty_bytes,120,aprovado,objeto_novo,não,sim,receive_data,não
+E07,exp7,tests/test_connection_complete.py,NA,test_receive_data_trailing_data_edge_case,128,aprovado,nada,não,sim,trailing_data,sim
+E07,exp7,tests/test_connection_complete.py,NA,test_receive_data_with_bytes,135,aprovado,existencia,não,sim,receive_data,não
+E07,exp7,tests/test_connection_complete.py,NA,test_next_event_requires_complete_events,145,aprovado,nada,não,sim,next_event,não
+E07,exp7,tests/test_connection_complete.py,NA,test_next_event_edge_case_buffer_management,151,aprovado,nada,não,sim,next_event,não
+E07,exp7,tests/test_connection_complete.py,NA,test_send_handles_client_mode,161,aprovado,objeto_novo,não,sim,send,não
+E07,exp7,tests/test_connection_complete.py,NA,test_send_handles_server_mode,167,aprovado,objeto_novo,não,sim,send,não
+E07,exp7,tests/test_connection_complete.py,NA,test_send_with_data_passthrough_basic,177,aprovado,nada,não,sim,send_with_data_passthrough,não
+E07,exp7,tests/test_connection_complete.py,NA,test_send_failed_method_exists,186,aprovado,nada,não,sim,send_failed,não
+E07,exp7,tests/test_connection_complete.py,NA,test_send_failed_edge_case_detection,193,aprovado,existencia,não,sim,send_failed,não
+E07,exp7,tests/test_connection_complete.py,NA,test_trailing_data_property_access,203,aprovado,nada,não,sim,trailing_data,sim
+E07,exp7,tests/test_connection_complete.py,NA,test_trailing_data_with_eof_handling,209,aprovado,nada,não,sim,trailing_data,sim
+E07,exp7,tests/test_connection_complete.py,NA,test_connection_roles_are_distinct,221,aprovado,objeto_novo,não,sim,NA,NA
+E07,exp7,tests/test_connection_complete.py,NA,test_states_initializes_correctly_default_size,235,aprovado,objeto_novo,não,sim,states,sim
+E07,exp7,tests/test_connection_complete.py,NA,test_states_handles_must_close_transition_enum,243,aprovado,objeto_novo,não,sim,states,sim
+E07,exp7,tests/test_connection_complete.py,NA,test_connection_can_be_with_both_roles,251,aprovado,existencia,não,sim,NA,NA
+E07,exp7,tests/test_connection_complete.py,NA,test_states_dict_consistent_structure,260,aprovado,objeto_novo,não,sim,states,sim
+E07,exp7,tests/test_connection_complete.py,NA,test_connection_states_after_role_assignment,268,aprovado,objeto_novo,não,sim,states,não
+E07,exp7,tests/test_connection_complete.py,NA,test_edge_case_states_dict_empty_not_possible,275,aprovado,objeto_novo,não,sim,states,sim
+E07,exp7,tests/test_connection_complete.py,NA,test_states_property_readonly_like,283,aprovado,objeto_novo,não,sim,states,sim
+E07,exp7,tests/test_connection_complete.py,NA,test_connection_states_changes_role,296,aprovado,objeto_novo,não,sim,states,não
+E07,exp7,tests/test_connection_methods.py,NA,test_their_state_property_accessible,19,aprovado,objeto_novo,não,sim,their_state,sim
+E07,exp7,tests/test_connection_methods.py,NA,test_their_state_returns_idel_for_new_connection,38,aprovado,objeto_novo,não,sim,their_state,sim
+E07,exp7,tests/test_connection_methods.py,NA,test_they_are_waiting_for_100_continue_initial_false,58,aprovado,objeto_novo,não,sim,they_are_waiting_for_100_continue,sim
+E07,exp7,tests/test_connection_methods.py,NA,test_they_are_waiting_for_100_continue_false_in_server_mode,78,aprovado,objeto_novo,não,sim,they_are_waiting_for_100_continue,sim
+E07,exp7,tests/test_connection_methods.py,NA,test_start_next_cycle_initial_state,105,aprovado,objeto_novo,não,sim,start_next_cycle,não
+E07,exp7,tests/test_connection_methods.py,NA,test_start_next_cycle_in_idle_state,130,aprovado,objeto_novo,não,sim,start_next_cycle,não
+E07,exp7,tests/test_connection_methods.py,NA,test_start_next_cycle_handles_idle_states,150,aprovado,nada,sim,sim,start_next_cycle,não
+E07,exp7,tests/test_connection_methods.py,NA,test_receive_data_with_empty_buffer_bytes,167,aprovado,objeto_novo,não,sim,receive_data,não
+E07,exp7,tests/test_connection_methods.py,NA,test_receive_data_empty_bytes_edge_case,191,aprovado,objeto_novo,não,sim,receive_data,não
+E07,exp7,tests/test_connection_methods.py,NA,test_receive_data_with_bytes_data,213,aprovado,nada,não,sim,receive_data,não
+E07,exp7,tests/test_connection_methods.py,NA,test_receive_data_buffer_size_handling,233,aprovado,existencia,não,sim,receive_data,não
+E07,exp7,tests/test_connection_methods.py,NA,test_next_event_requires_complete_events,253,aprovado,nada,não,sim,next_event,não
+E07,exp7,tests/test_connection_methods.py,NA,test_next_event_edge_case_buffer_management,275,aprovado,nada,sim,sim,next_event,não
+E07,exp7,tests/test_connection_methods.py,NA,test_send_with_request_event,291,aprovado,nada,não,sim,send,não
+E07,exp7,tests/test_connection_methods.py,NA,test_send_with_response_event,307,aprovado,nada,não,sim,send,não
+E07,exp7,tests/test_connection_methods.py,NA,test_send_with_data_passthrough_basic,326,aprovado,nada,não,sim,send_with_data_passthrough,não
+E07,exp7,tests/test_connection_methods.py,NA,test_send_failed_method_exists,346,aprovado,nada,não,sim,send_failed,não
+E07,exp7,tests/test_connection_methods.py,NA,test_send_failed_triggers_error_state,366,aprovado,nada,não,sim,send_failed,não
+E07,exp7,tests/test_connection_methods.py,NA,test_trailing_data_property_access,384,aprovado,nada,não,sim,trailing_data,sim
+E07,exp7,tests/test_connection_methods.py,NA,test_trailing_data_with_eof_handling,404,aprovado,nada,sim,sim,trailing_data,não
+E07,exp7,tests/test_connection_methods.py,NA,test_trailing_data_edge_case_detection,421,aprovado,nada,sim,sim,trailing_data,não
+E07,exp7,tests/test_connection_methods.py,NA,test_start_next_cycle_edge_cases,438,aprovado,nada,sim,sim,start_next_cycle,não
+E07,exp7,tests/test_connection_methods.py,NA,test_start_next_cycle_idle_handling,455,aprovado,nada,sim,sim,start_next_cycle,não
+E08,exp8,tests/test_connection.py,NA,test_connection_init_client,19,aprovado,objeto_novo,não,sim,NA,NA
+E08,exp8,tests/test_connection.py,NA,test_connection_init_server,28,aprovado,objeto_novo,não,sim,NA,NA
+E08,exp8,tests/test_connection.py,NA,test_connection_init_invalid_role,37,aprovado,comportamento,não,sim,NA,NA
+E08,exp8,tests/test_connection.py,NA,test_connection_properties_initial_state,45,aprovado,objeto_novo,não,sim,NA,NA
+E08,exp8,tests/test_connection.py,NA,test_receive_data_adds_to_buffer,59,aprovado,objeto_novo,não,sim,receive_data,não
+E08,exp8,tests/test_connection.py,NA,test_receive_data_handles_empty_bytes,67,aprovado,comportamento,não,sim,receive_data,sim
+E08,exp8,tests/test_connection.py,NA,test_receive_data_error_after_eof,78,aprovado,comportamento,não,sim,receive_data,sim
+E08,exp8,tests/test_connection.py,NA,test_keep_alive_http_11_close,93,aprovado,nada,não,sim,NA,NA
+E08,exp8,tests/test_connection.py,NA,test_keep_alive_http_10_closes,100,falhou,comportamento,não,sim,NA,NA
+E08,exp8,tests/test_connection.py,NA,test_receive_data_basic,113,aprovado,nada,não,sim,receive_data,não
+E08,exp8,tests/test_connection.py,NA,test_connection_states_properties,120,aprovado,existencia,não,sim,states,não
+E08,exp8,tests/test_connection.py,NA,test_trailing_data_property,135,aprovado,objeto_novo,não,sim,trailing_data,sim
+E08,exp8,tests/test_connection.py,NA,test_basic_http_request_cycle,170,aprovado,nada,não,sim,NA,NA
+E08,exp8,tests/test_connection.py,NA,test_response_with_content_length,179,aprovado,nada,não,sim,NA,NA
+E08,exp8,tests/test_connection.py,NA,test_head_request_handling,190,aprovado,nada,sim,sim,NA,NA
+E08,exp8,tests/test_connection.py,NA,test_chunked_encoding_detection,197,aprovado,nada,sim,sim,NA,NA
+E08,exp8,tests/test_connection.py,NA,test_content_length_vs_chunked,202,aprovado,nada,sim,sim,NA,NA
+E08,exp8,tests/test_connection.py,NA,test_large_request_parsing,212,aprovado,nada,não,sim,NA,NA
+E08,exp8,tests/test_connection_examples.py,NA,test_basic_http_client_server_cycle,11,falhou,nada,não,sim,NA,NA
+E08,exp8,tests/test_connection_examples.py,NA,test_complete_request_response_with_headers,26,falhou,nada,não,sim,NA,NA
+E08,exp8,tests/test_connection_examples.py,NA,test_receive_complete_request_as_single_chunk,43,falhou,nada,não,sim,NA,NA
+E09,exp9,tests/test_connection_client_basic.py,TestSimpleGETRequest,test_simple_get_request_response,25,aprovado,comportamento,não,sim,NA,NA
+E09,exp9,tests/test_connection_client_basic.py,TestSimpleGETRequest,test_receive_buffer_closed_behavior,60,aprovado,comportamento,não,sim,NA,NA
+E09,exp9,tests/test_connection_client_basic.py,TestSimpleHEADRequest,test_head_request_response,84,aprovado,comportamento,não,sim,NA,NA
+E09,exp9,tests/test_connection_client_basic.py,TestBodyFramingMechanisms,test_content_length_response,116,aprovado,comportamento,não,sim,NA,NA
+E09,exp9,tests/test_connection_client_basic.py,TestBodyFramingMechanisms,test_chunked_response_structure,136,aprovado,comportamento,não,sim,NA,NA
+E10,exp10,home/kaway/Mestrado/CPS820/h11_cps820/tests/test_connection.py,NA,test_creation_with_client_role,20,aprovado,objeto_novo,não,sim,NA,NA
+E10,exp10,home/kaway/Mestrado/CPS820/h11_cps820/tests/test_connection.py,NA,test_creation_with_server_role,29,aprovado,objeto_novo,não,sim,NA,NA
+E10,exp10,home/kaway/Mestrado/CPS820/h11_cps820/tests/test_connection.py,NA,test_creation_with_different_roles,42,falhou,objeto_novo,não,sim,NA,NA
+E10,exp10,home/kaway/Mestrado/CPS820/h11_cps820/tests/test_connection.py,NA,test_our_role_is_set_correctly,55,falhou,objeto_novo,não,sim,NA,NA
+E10,exp10,home/kaway/Mestrado/CPS820/h11_cps820/tests/test_connection.py,NA,test_their_role_is_automatically_set,65,aprovado,objeto_novo,não,sim,NA,NA
+E10,exp10,home/kaway/Mestrado/CPS820/h11_cps820/tests/test_connection.py,NA,test_max_incomplete_event_size_default,81,aprovado,objeto_novo,não,sim,NA,NA
+E10,exp10,home/kaway/Mestrado/CPS820/h11_cps820/tests/test_connection.py,NA,test_max_incomplete_event_size_custom_value,92,aprovado,objeto_novo,não,sim,NA,NA
+E10,exp10,home/kaway/Mestrado/CPS820/h11_cps820/tests/test_connection.py,NA,test_max_incomplete_event_size_small_value,101,aprovado,objeto_novo,não,sim,NA,NA
+E10,exp10,home/kaway/Mestrado/CPS820/h11_cps820/tests/test_connection.py,NA,test_max_incomplete_event_size_large_value,109,aprovado,objeto_novo,não,sim,NA,NA
+E10,exp10,home/kaway/Mestrado/CPS820/h11_cps820/tests/test_connection.py,NA,test_connection_isolation,120,falhou,objeto_novo,não,sim,NA,NA
+E10,exp10,home/kaway/Mestrado/CPS820/h11_cps820/tests/test_connection.py,NA,test_no_shared_state,131,aprovado,objeto_novo,não,sim,NA,NA
+E10,exp10,home/kaway/Mestrado/CPS820/h11_cps820/tests/test_connection.py,NA,test_max_incomplete_event_size_with_negative_value,147,aprovado,nada,não,sim,NA,NA
+E10,exp10,home/kaway/Mestrado/CPS820/h11_cps820/tests/test_connection.py,NA,test_connection_with_various_sizes,163,aprovado,objeto_novo,não,sim,NA,NA
+E10,exp10,home/kaway/Mestrado/CPS820/h11_cps820/tests/test_connection.py,NA,test_connection_attributes_initialization,174,aprovado,existencia,não,sim,NA,NA
+E10,exp10,home/kaway/Mestrado/CPS820/h11_cps820/tests/test_connection.py,NA,test_receive_data_basic,188,aprovado,nada,não,sim,receive_data,sim
+E10,exp10,home/kaway/Mestrado/CPS820/h11_cps820/tests/test_connection.py,NA,test_send_basic,204,aprovado,nada,não,sim,send,sim
+E10,exp10,home/kaway/Mestrado/CPS820/h11_cps820/tests/test_connection.py,NA,test_attributes_exist,218,falhou,existencia,não,sim,NA,NA
+E10,exp10,home/kaway/Mestrado/CPS820/h11_cps820/tests/test_connection.py,NA,test_connection_has_both_states,230,aprovado,objeto_novo,não,sim,states,sim

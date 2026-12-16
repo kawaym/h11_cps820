@@ -71,6 +71,3 @@ doc/_build/
 .env
 .env.*
 !.env.example
-
-# Resultados por sessão, gerados por analise/scripts/medir_suites_entregues.py
-analise/dados_derivados/

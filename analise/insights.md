@@ -22,7 +22,7 @@ Todos os resultados são **agregados por grupo**, sem separar nem identificar pa
 
 | Insight | Onde |
 | --- | --- |
-| As 33 falhas observadas são defeitos dos testes. Nenhuma aponta problema no h11. | Classificação teste a teste, não publicada |
+| As 33 falhas observadas são defeitos dos testes. Nenhuma aponta problema no h11. | [Classificação das falhas](classificacao_falhas_suites.md) |
 | Ter mais testes aprovados não acompanha mais cobertura (ρ = −0,42, p = 0,26). | [Notebook 06](notebooks/06_relacoes_metricas.ipynb) |
 | Dos 82 ramos, 21 não são alcançados por nenhuma suíte. | [Notebook 07](notebooks/07_cobertura_por_metodo.ipynb) |
 | A média com skill é menor em cobertura de ramos e em escore de mutação, e continua menor ao retirar qualquer sessão. | [Notebook 08](notebooks/08_analise_sensibilidade.ipynb) |
@@ -52,6 +52,23 @@ Cada item termina com a força da evidência. **Medido** é um fato verificável
 11. **A skill marcou mais a conversa do que o produto.** Nenhum arquivo de teste entregue traz os comentários Arrange/Act/Assert que ela ensina. O `conftest.py` que ela sugere só aparece em duas das cinco sessões com skill, e nas duas chegou a quebrar a execução. *Medido.*
 12. **Os exemplos da skill podem ter ensinado testes vazios.** Os 14 testes sem corpo estão em três das cinco sessões que a acionaram, e 12 dos 23 exemplos do `SKILL.md` também não têm corpo. Com nove sessões o p é 0,17. *Hipótese.*
 
+## Como escrever no relatório
+
+Sugestão para o método:
+
+> Foram dez sessões, uma por participante. Uma sessão do grupo com skill foi excluída porque o termo de consentimento não foi assinado, restando cinco com skill e quatro de controle. A alocação foi por conveniência, sem sorteio nem formação de pares, e quem recebeu a skill podia decidir se e quando usá-la. As transcrições mostram que os cinco a acionaram, um deles só depois dos primeiros testes, e que nenhum participante do controle o fez. Todas as sessões usaram o modelo Qwen3.5:9b, servido por Ollama. O desfecho é a cobertura de ramos de `h11.Connection` pela suíte como entregue. Para cada par formado por uma sessão de cada grupo, contamos qual cobriu mais ramos. O valor-p é exato: a proporção das 126 divisões possíveis das nove sessões em grupos de 5 e 4 com um placar tão desequilibrado quanto o observado (teste de Mann–Whitney). A unidade de análise é a sessão. As demais análises são exploratórias.
+
+Sugestão para o resultado:
+
+> O grupo com skill cobriu em média 14,4% dos ramos, e o controle, 36,3% (5,5 vitórias em 20 pares, p = 0,31, intervalo de 96,8% de confiança de −58,5 a +18,3 pontos percentuais). Com nove sessões, o resultado é inconclusivo. Como a alocação foi por conveniência e os grupos diferiam em experiência de programação, a diferença não pode ser atribuída à skill.
+
+| Evite | Prefira |
+| --- | --- |
+| "A skill piorou os testes." | "Não encontramos evidência de ganho com a skill." |
+| "p > 0,05, logo a skill não tem efeito." | "O estudo só conseguiria detectar diferenças muito grandes." |
+| "8 de 136 testes úteis contra 26 de 164, p < 0,01." | "1,6 contra 6,5 testes úteis por sessão, p = 0,21." |
+| "Ler `_events.py` aumenta a cobertura." | "As sessões em que o agente leu `_events.py` tiveram cobertura média maior, o que sugere uma hipótese a testar." |
+
 ## Por que a mutação ficou de fora
 
 Um mutante em uma linha que nenhum teste executa sempre sobrevive, então o escore de mutação repete boa parte do que a cobertura já diz. Nas nove suítes medidas, as duas medidas ordenam as sessões quase do mesmo jeito (ρ = +0,85). Deixá-la de fora não muda a conclusão e dispensa justificar mais um instrumento.
@@ -73,7 +90,7 @@ As quatro fontes falam das mesmas nove sessões. Quando concordam, a descrição
 - **Alocação por conveniência.** Sem sorteio, o valor-p só descreve o quanto o placar seria incomum se a divisão tivesse sido ao acaso. Ele não sustenta conclusão causal.
 - **Skill disponível a todos.** O arquivo estava no repositório de todas as sessões, inclusive as de controle. As transcrições de controle não mostram nenhuma leitura dele.
 - **Análises exploratórias.** Os achados sobre processo surgiram depois de ver os dados.
-- **Leitura única.** As transcrições e os testes foram codificados por IA, sem segundo avaliador. As linhas de evidência ficam nos dados da equipe, para conferência.
+- **Leitura única.** As transcrições e os testes foram codificados por IA, sem segundo avaliador. As linhas de evidência ficam nos dados internos, para conferência.
 - **Respostas cortadas.** Parte das respostas do agente veio cortada, o que levou a mensagens que só pediam para continuar.
 - **Ambiente.** O `.venv` mudou entre as sessões. Em algumas o pytest já estava instalado, e em outras foi preciso instalá-lo.
 - **Modelo.** O nome Qwen3.5:9b foi informado pela equipe, porque os exports não o registram. Eles também não trazem a janela de contexto, e os nomes que restaram nos arquivos sugerem tamanhos diferentes: `qweb35.:256k` em um banco local do opencode e `qwen3.5:9b_128k_1` no `.env.example`.
@@ -85,5 +102,26 @@ As quatro fontes falam das mesmas nove sessões. Quando concordam, a descrição
 3. Sortear dentro de blocos com experiência parecida em programação e pytest.
 4. Planejar cerca de 26 sessões por grupo para detectar um efeito do tamanho observado, ou 33 para um efeito de 70% de vitórias.
 5. Testar a hipótese principal de forma direta, comparando a tarefa com e sem a instrução de ler os módulos importados e rodar os testes.
+
+## Dados e reprodução
+
+Os CSVs abaixo têm uma linha por sessão ou por teste. São de uso interno.
+
+| Arquivo | Conteúdo |
+| --- | --- |
+| [alocacao.csv](dados_derivados/alocacao.csv) | Condição e validade de cada sessão, sem nomes |
+| [suites_entregues.csv](dados_derivados/suites_entregues.csv) | Resultado do pytest e cobertura de ramos de cada suíte como entregue |
+| [testes_entregues.csv](dados_derivados/testes_entregues.csv) | Os 300 testes das nove sessões, com resultado e classificação |
+| [processo_sessoes.csv](dados_derivados/processo_sessoes.csv) | Fatos de cada transcrição, com a linha e o link do export |
+| [estatistica_exata.py](notebooks/estatistica_exata.py) | Vitórias, p exato, intervalo e Spearman com correção de Holm |
+
+A medição das suítes pode ser refeita a partir da raiz deste repositório:
+
+```sh
+uv run --no-project --python 3.11 --with pytest==9.2.0 --with coverage==7.18.0 \
+    python analise/scripts/medir_suites_entregues.py
+```
+
+Os notebooks 10 a 12 rodam no mesmo ambiente dos demais, descrito no [índice dos notebooks](notebooks/README.md).
 
 *feito por IA*

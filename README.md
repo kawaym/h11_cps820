@@ -2,7 +2,9 @@
 
 Quasi-experimento da disciplina CPS820. Cada participante usou um agente de programação para criar testes unitários da classe `Connection`, da biblioteca [h11](https://github.com/python-hyper/h11). Parte deles recebeu a skill `python-testing-patterns`, um arquivo de instruções sobre testes em Python que o agente pode carregar.
 
-Este repositório reúne o código base, o que cada sessão produziu e a análise dos resultados.
+Este repositório reúne o código base, o que cada sessão produziu, as respostas ao questionário e a análise dos resultados.
+
+> **Uso interno.** Há dados por sessão, incluindo respostas dos participantes. Antes de compartilhar fora da equipe, retire `analise/dados_derivados/`, os documentos de coleta e as transcrições, inclusive do histórico do git.
 
 ## Resultado
 
@@ -49,17 +51,22 @@ Todas as sessões partiram do mesmo código: o h11 sem a suíte de testes origin
 ```text
 src/, tests/, .opencode/    código base e skill, iguais para todas as sessões
 experimentos/               o que cada sessão produziu, com a transcrição
+analises_usuario.md         notas e decisões do pesquisador
 analise/insights.md         síntese dos resultados e limites
 analise/metodo_medicao.md   como as medidas foram obtidas
 analise/notebooks/          notebooks com saídas salvas e figuras
 analise/scripts/            scripts de medição
+analise/dados_derivados/    dados por sessão: questionário, alocação, processo e medidas
 ```
 
 - [Sessões do experimento](experimentos/README.md)
 - [Índice dos notebooks](analise/notebooks/README.md)
+- [Respostas ao questionário](analise/dados_derivados/caracterizacao_participantes.csv) · [Alocação](analise/dados_derivados/alocacao.csv) · [Processo de cada sessão](analise/dados_derivados/processo_sessoes.csv)
+- [Classificação das 33 falhas](analise/classificacao_falhas_suites.md) · [Diagnóstico](analise/diagnostico_falhas_suites.md) · [Validação das suítes](analise/validacao_suites.md)
+- [Manifesto](analise/manifesto_execucoes.csv) · [Auditoria](analise/auditoria.md) · [Decisões](analise/decisoes.md), registros feitos antes da alocação confirmada
 - [Grafo de fluxo de controle de `h11.Connection`](analise/notebooks/figuras/gfc_connection/README.md)
 
-## Refazer a medição
+## Refazer a medição e a análise
 
 Com o [uv](https://docs.astral.sh/uv/) instalado, o comando abaixo roda as nove suítes como foram entregues e mede a cobertura de ramos:
 
@@ -68,7 +75,14 @@ uv run --no-project --python 3.11 --with pytest==9.2.0 --with coverage==7.18.0 \
     python analise/scripts/medir_suites_entregues.py
 ```
 
-Os notebooks podem ser lidos com as saídas salvas, mas não reexecutados. Eles dependem de tabelas com uma linha por sessão, incluindo respostas ao questionário dos participantes, que não foram publicadas.
+Os notebooks trazem as saídas salvas. Para executá-los:
+
+```sh
+cd analise/notebooks
+uv sync --locked
+uv run --locked python -m ipykernel install --sys-prefix --name cps820 --display-name 'Python (CPS820)'
+uv run --locked jupyter notebook
+```
 
 ## Limites
 
