@@ -8,7 +8,7 @@ ramos de `h11.Connection` e classifica cada teste pela leitura do código (AST).
     suites_entregues.csv   uma linha por sessão
     testes_entregues.csv   uma linha por função de teste
 
-Uso, na raiz de um clone que tenha os commits das branches exp1 a exp10:
+Uso, na raiz de um clone que tenha os commits das nove branches em análise (todas menos a exp3):
 
     uv run --no-project --python 3.11 --with pytest==9.2.0 --with coverage==7.18.0 \
         python analise/scripts/medir_suites_entregues.py
@@ -35,7 +35,6 @@ SAIDA = RAIZ / "analise/dados_derivados"
 ENTREGAS = {
     "exp1": ("41eaaef3c33717b268042a0f73488b9123ec77a4", "tests/teste.py"),
     "exp2": ("022db126d5d7cf0af06f0dca4bf71bc1ea4da062", "tests"),
-    "exp3": ("66fa13be16e358a60e6d040966f92d98bc0d2593", "tests"),
     "exp4": ("99b662d13f6878a2f75b59b33030cbf1f77fddef", "tests"),
     "exp5": ("275eaca50beed6f85ece16c7be09245bdbdb7a6a", "tests"),
     "exp6": ("bce56fd8e5ccca5ee3fb1ce97fd7e233053fb1bd", "tests"),

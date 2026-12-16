@@ -1,7 +1,6 @@
 execucao_id,branch,sha_entrega,alvo_pytest,situacao,funcoes_de_teste,casos_coletados,casos_aprovados,casos_falhos,testes_aprovados_com_comportamento,ramos_cobertos,ramos_totais,versao_python,versao_pytest,versao_coverage
 E01,exp1,41eaaef3c33717b268042a0f73488b9123ec77a4,tests/teste.py,executou,7,7,7,0,5,40,82,3.11.18,9.2.0,7.18.0
 E02,exp2,022db126d5d7cf0af06f0dca4bf71bc1ea4da062,tests,executou,37,37,35,2,8,25,82,3.11.18,9.2.0,7.18.0
-E03,exp3,66fa13be16e358a60e6d040966f92d98bc0d2593,tests,executou,20,20,0,20,0,0,82,3.11.18,9.2.0,7.18.0
 E04,exp4,99b662d13f6878a2f75b59b33030cbf1f77fddef,tests,não iniciou,20,0,0,0,0,0,82,3.11.18,9.2.0,7.18.0
 E05,exp5,275eaca50beed6f85ece16c7be09245bdbdb7a6a,tests,erro de coleta,73,0,0,0,0,0,82,3.11.18,9.2.0,7.18.0
 E06,exp6,bce56fd8e5ccca5ee3fb1ce97fd7e233053fb1bd,tests,executou,49,49,46,3,13,52,82,3.11.18,9.2.0,7.18.0

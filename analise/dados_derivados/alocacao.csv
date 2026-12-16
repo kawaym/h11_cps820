@@ -1,7 +1,7 @@
 execucao_id,branch,codigo_equipe,condicao_alocada,na_analise,motivo_exclusao,fonte
 E01,exp1,NC,com skill,sim,NA,lista de alocação informada pela equipe em 16/12/2026
 E02,exp2,C,controle,sim,NA,lista de alocação informada pela equipe em 16/12/2026
-E03,exp3,NC,com skill,não,sem resposta ao questionário de caracterização (informado pela equipe),lista de alocação informada pela equipe em 16/12/2026
+E03,exp3,NC,com skill,não,termo de consentimento não assinado,lista de alocação informada pela equipe em 16/12/2026
 E04,exp4,NC,com skill,sim,NA,lista de alocação informada pela equipe em 16/12/2026
 E05,exp5,C,controle,sim,NA,lista de alocação informada pela equipe em 16/12/2026
 E06,exp6,C,controle,sim,NA,lista de alocação informada pela equipe em 16/12/2026

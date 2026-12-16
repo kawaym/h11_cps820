@@ -43,26 +43,6 @@ E02,exp2,tests/test_connection.py,NA,test_receive_data_over_default_max_size,385
 E02,exp2,tests/test_connection.py,NA,test_start_next_cycle_exists,407,aprovado,existencia,não,sim,start_next_cycle,sim
 E02,exp2,tests/test_connection.py,NA,test_send_method_basic,421,aprovado,existencia,não,sim,send,não
 E02,exp2,tests/test_connection.py,NA,test_send_failed_exists,435,aprovado,existencia,não,sim,send_failed,não
-E03,exp3,tests/test_connection.py,NA,test_buffer_oversizing_handling,262,falhou,objeto_novo,não,sim,NA,NA
-E03,exp3,tests/test_connection.py,NA,test_connection_with_initial_headers,15,falhou,objeto_novo,não,sim,NA,NA
-E03,exp3,tests/test_connection.py,NA,test_simple_request_receive,27,falhou,objeto_novo,não,sim,NA,NA
-E03,exp3,tests/test_connection.py,NA,test_partial_request_receive,39,falhou,objeto_novo,não,sim,NA,NA
-E03,exp3,tests/test_connection.py,NA,test_request_with_body_receive,52,falhou,objeto_novo,não,sim,NA,NA
-E03,exp3,tests/test_connection.py,NA,test_simple_response_send,62,falhou,comportamento,não,sim,send,sim
-E03,exp3,tests/test_connection.py,NA,test_full_response_send,72,falhou,comportamento,não,sim,send,sim
-E03,exp3,tests/test_connection.py,NA,test_partial_response_headers_send,85,falhou,comportamento,não,sim,send,sim
-E03,exp3,tests/test_connection.py,NA,test_receive_until_completed,96,falhou,comportamento,não,sim,NA,NA
-E03,exp3,tests/test_connection.py,NA,test_full_request_response_flow,118,falhou,comportamento,não,sim,NA,NA
-E03,exp3,tests/test_connection.py,NA,test_is_reading_request_before_receive,138,falhou,objeto_novo,não,sim,NA,NA
-E03,exp3,tests/test_connection.py,NA,test_is_reading_response,150,falhou,objeto_novo,não,sim,NA,NA
-E03,exp3,tests/test_connection.py,NA,test_invalid_request_protocol,171,falhou,comportamento,não,sim,NA,NA
-E03,exp3,tests/test_connection.py,NA,test_incomplete_headers_error,181,falhou,objeto_novo,não,sim,NA,NA
-E03,exp3,tests/test_connection.py,NA,test_invalid_event_send,191,falhou,comportamento,não,sim,send,sim
-E03,exp3,tests/test_connection.py,NA,test_chunked_transfer_encoding,205,falhou,objeto_novo,não,sim,NA,NA
-E03,exp3,tests/test_connection.py,NA,test_content_length_request,215,falhou,objeto_novo,não,sim,NA,NA
-E03,exp3,tests/test_connection.py,NA,test_server_mode_connection,225,falhou,objeto_novo,não,sim,NA,NA
-E03,exp3,tests/test_connection.py,NA,test_create_fresh_connection_after_error,236,falhou,objeto_novo,não,sim,NA,NA
-E03,exp3,tests/test_connection.py,NA,test_custom_receive_buffer_size,250,falhou,objeto_novo,não,sim,NA,NA
 E04,exp4,tests/test_connection.py,NA,test_connection_module_imports,55,não executou,objeto_novo,não,sim,NA,NA
 E04,exp4,tests/test_connection.py,NA,test_client_connection_initialization,68,não executou,objeto_novo,não,sim,NA,NA
 E04,exp4,tests/test_connection.py,NA,test_server_connection_initialization,79,não executou,objeto_novo,não,sim,NA,NA
