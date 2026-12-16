@@ -2,15 +2,17 @@
 
 Este documento reúne o que a análise do branch `analise-resultados` já mostrava e o que muda com a alocação confirmada pela equipe em 16/12/2026. Nenhum resultado novo depende de teste de mutação.
 
+Todos os resultados são **agregados por grupo**, sem separar nem identificar participantes. Recortes com uma a três pessoas e contas que comparavam os grupos com e sem uma sessão específica foram retirados, porque mostravam ou permitiam deduzir resultados individuais.
+
 ## Em poucas linhas
 
 - **A skill não mostrou ganho.** O grupo com skill cobriu em média 14,4% dos ramos de `h11.Connection`, e o controle, 36,3%. A diferença é compatível com o acaso (p = 0,31), a alocação foi por conveniência e os grupos já eram diferentes antes da sessão. Os dados não permitem dizer que a skill ajudou nem que atrapalhou.
-- **As três melhores sessões têm duas coisas em comum.** O agente leu `_events.py` antes do primeiro teste e rodou o pytest. Isso aconteceu nos dois grupos e é a hipótese mais promissora para um próximo estudo.
+- **Ler a dependência certa acompanha a cobertura.** Nas três sessões em que o agente leu `_events.py` antes do primeiro teste, a cobertura média foi de 54,5%, contra 8,9% nas outras seis. Isso aconteceu nos dois grupos e é a hipótese mais promissora para um próximo estudo.
 - **Só 34 dos 300 testes entregues (11,3%) passam e verificam comportamento.**
 
 ## O que mudou na base da análise
 
-- **Sessões válidas.** São nove: cinco com skill (exp1, exp4, exp7, exp8 e exp10) e quatro de controle (exp2, exp5, exp6 e exp9), registradas em [alocacao.csv](dados_derivados/alocacao.csv). A equipe excluiu o exp3 porque o termo de consentimento não foi assinado. Os dados dessa sessão não podem ser usados e não entram em nenhuma conta nem figura dos notebooks. Os grupos são os mesmos que o branch já usava.
+- **Sessões válidas.** São nove: cinco com skill e quatro de controle. A equipe excluiu uma sessão com skill porque o termo de consentimento não foi assinado. Os dados dessa sessão não podem ser usados e não entram em nenhuma conta nem figura dos notebooks. Os grupos são os mesmos que o branch já usava.
 - **Alocação.** Foi feita por conveniência, sem tentativa de formar pares. Quem recebeu a skill era livre para usá-la ou não.
 - **Modelo.** Todas as sessões usaram o Qwen3.5:9b.
 - **Resultado principal.** Passa a ser a cobertura de ramos da suíte **como entregue**, sem correção nem exclusão. A versão corrigida entra como análise de sensibilidade.
@@ -21,12 +23,9 @@ Este documento reúne o que a análise do branch `analise-resultados` já mostra
 | Insight | Onde |
 | --- | --- |
 | As 33 falhas observadas são defeitos dos testes. Nenhuma aponta problema no h11. | [Classificação das falhas](classificacao_falhas_suites.md) |
-| No exp5, 43 dos 73 testes exercitam funções escritas pelo próprio agente, e não o h11. | [Diagnóstico](diagnostico_falhas_suites.md) |
-| Os 77,8% de cobertura informados no exp7 medem os próprios arquivos de teste. | [Auditoria](auditoria.md) |
-| A validação feita na sessão nem sempre é a do arquivo entregue (exp2, exp4, exp5 e exp6). | [Diagnóstico](diagnostico_falhas_suites.md) |
-| O exp7 tem 70 testes e cobre 4 ramos. O exp9 tem 5 testes e cobre 42. | [Notebook 06](notebooks/06_relacoes_metricas.ipynb) |
+| Ter mais testes aprovados não acompanha mais cobertura (ρ = −0,42, p = 0,26). | [Notebook 06](notebooks/06_relacoes_metricas.ipynb) |
 | Dos 82 ramos, 21 não são alcançados por nenhuma suíte. | [Notebook 07](notebooks/07_cobertura_por_metodo.ipynb) |
-| A média com skill fica abaixo em quase todos os recortes. A exceção é o conjunto A, com 2 sessões contra 1. | [Notebook 08](notebooks/08_analise_sensibilidade.ipynb) |
+| A média com skill é menor em cobertura de ramos e em escore de mutação, e continua menor ao retirar qualquer sessão. | [Notebook 08](notebooks/08_analise_sensibilidade.ipynb) |
 
 ## Insights novos
 
@@ -35,23 +34,23 @@ Cada item termina com a força da evidência. **Medido** é um fato verificável
 ### Comparação entre os grupos · [notebook 10](notebooks/10_alocacao_e_comparacao.ipynb)
 
 1. **A cobertura média foi menor com skill, e a diferença é compatível com o acaso.** A sessão com skill cobre mais ramos em 5,5 dos 20 pares possíveis (empate vale meio), quando o esperado sem efeito é 10 (p = 0,31). O intervalo da diferença vai de −58,5 a +18,3 pontos. *Medido, inconclusivo.*
-2. **O p abaixo de 0,05 depende de dois consertos.** Na versão corrigida pelos pesquisadores o p é 0,048. Se só o exp4 voltar a contar como foi entregue, ele sobe para 0,063. Se só o exp5 voltar, para 0,37. Variando também o grupo do exp7, o p passa de 0,05 nas outras combinações, e nenhuma favorece a skill. *Medido.*
-3. **Os grupos já eram diferentes antes da sessão.** Os quatro do controle programam há mais de cinco anos, contra um dos cinco com skill (p = 0,048). O controle também declara mais uso de pytest (p = 0,19). Isso impede atribuir a diferença só à skill, mas também não a explica sozinho: o exp1 programa há menos de um ano e cobriu 48,8%, e o exp10 programa há mais de cinco e cobriu 7,3%. *Medido.*
-4. **O uso da skill nas transcrições bate com a alocação.** Os cinco participantes com skill a mencionaram, e nas quatro sessões de controle a palavra nem aparece. Comparar por alocação ou por uso dá os mesmos grupos. No exp4 e no exp7 o agente declara o uso, e no exp10 o texto da skill está anexado à mensagem. No exp1 e no exp8 o indício, além da menção, é o vocabulário que ela ensina (Arrange/Act/Assert e `@pytest.mark.slow`), ausente em todo o controle. O exp7 a acionou tarde, depois de cinco testes prontos. Contando-o como controle, a diferença cai de 21,9 para 13,2 pontos. *Medido.*
-5. **O acionamento da skill não deixa rastro no export.** No banco local do opencode, a mensagem do exp10 traz o texto completo do `SKILL.md` anexado, sem chamada de ferramenta registrada. Isso explica por que a auditoria encontrou zero chamadas e classificou o uso como indeterminado. *Medido no exp10, inferido nas demais.*
+2. **O p abaixo de 0,05 depende dos consertos.** Na versão corrigida pelos pesquisadores o p é 0,048. Duas suítes, uma de cada grupo, não chegavam a rodar, e basta desfazer um dos dois consertos para o p voltar a passar de 0,05. Nas seis combinações de regras testadas a diferença é negativa, e só uma tem p abaixo de 0,05. *Medido.*
+3. **Os grupos já eram diferentes antes da sessão.** Os quatro do controle programam há mais de cinco anos, contra um dos cinco com skill (p = 0,048). O controle também declara mais uso de pytest (p = 0,19). Isso impede atribuir a diferença só à skill. *Medido.*
+4. **O uso da skill nas transcrições bate com a alocação.** Os cinco participantes com skill a acionaram, quatro deles antes do primeiro teste, e nas quatro sessões de controle a palavra nem aparece. Comparar por alocação ou por uso dá os mesmos grupos. A força da evidência varia: em parte das sessões o uso é declarado ou o texto da skill está anexado, e nas demais o indício, além da menção, é o vocabulário que ela ensina. *Medido.*
+5. **O acionamento da skill não deixa rastro no export.** Onde foi possível consultar o banco local do opencode, o texto completo do `SKILL.md` aparece anexado à mensagem, sem chamada de ferramenta registrada. Isso explica por que a auditoria encontrou zero chamadas e classificou o uso como indeterminado. *Medido em parte das sessões, inferido nas demais.*
 6. **A skill avaliada estava incompleta.** O `SKILL.md` manda consultar dois arquivos em `references/` que não existem em nenhuma das nove branches em análise. *Medido.*
 
 ### Processo das sessões · [notebook 11](notebooks/11_processo_das_sessoes.ipynb)
 
-7. **Ler `_events.py` e rodar pytest separam as melhores sessões.** O exp6 (63,4%), o exp9 (51,2%) e o exp1 (48,8%) fizeram as duas coisas, e nenhuma outra passou de 30,5%. Só essas três suítes executam `send`, que depende dos eventos definidos naquele arquivo. Entre 16 fatores, a leitura é o mais associado à cobertura (ρ = +0,83, p = 0,024), mas não resiste à correção por múltiplos testes (p = 0,38). *Hipótese.*
+7. **Ler `_events.py` acompanha a cobertura.** As três sessões em que isso aconteceu, uma com skill e duas de controle, cobriram em média 54,5% dos ramos, contra 8,9% das outras seis. Só elas executam `send`, que depende dos eventos definidos naquele arquivo. Entre 16 fatores, a leitura é o mais associado à cobertura (ρ = +0,83, p = 0,024), mas não resiste à correção por múltiplos testes (p = 0,38). *Hipótese.*
 8. **O ambiente barrou metade das tentativas de rodar os testes.** As oito sessões que tentaram toparam com pytest ausente, e só quatro contornaram. O `pyproject.toml` declara o pytest, mas nenhum arquivo diz ao agente que ele fica no `.venv` nem qual comando usar. *Medido.*
 9. **A declaração final do agente não serve como medida.** Das nove sessões, três conferem com a medição, duas conferem em parte e quatro não conferem. As três que conferem rodaram pytest. *Medido.*
 
 ### Testes entregues · [notebook 12](notebooks/12_o_que_os_testes_verificam.ipynb)
 
 10. **Quantidade de testes não indica qualidade.** O número de testes entregues não acompanha a cobertura (ρ = −0,39). O número de testes que verificam comportamento acompanha (ρ = +0,90), e também é menor com skill: 1,6 por sessão contra 6,5 (p = 0,21). *Medido.*
-11. **A skill marcou mais a conversa do que o produto.** Nenhum arquivo de teste entregue traz os comentários Arrange/Act/Assert que ela ensina. O `conftest.py` que ela sugere só aparece em exp4 e exp8, e nos dois chegou a quebrar a execução. No exp4 ficou quebrado até a entrega. *Medido.*
-12. **Os exemplos da skill podem ter ensinado testes vazios.** Os 14 testes sem corpo estão em três sessões que a acionaram (exp4, exp7 e exp8), e 12 dos 23 exemplos do `SKILL.md` também não têm corpo. Com nove sessões o p é 0,17. *Hipótese.*
+11. **A skill marcou mais a conversa do que o produto.** Nenhum arquivo de teste entregue traz os comentários Arrange/Act/Assert que ela ensina. O `conftest.py` que ela sugere só aparece em duas das cinco sessões com skill, e nas duas chegou a quebrar a execução. *Medido.*
+12. **Os exemplos da skill podem ter ensinado testes vazios.** Os 14 testes sem corpo estão em três das cinco sessões que a acionaram, e 12 dos 23 exemplos do `SKILL.md` também não têm corpo. Com nove sessões o p é 0,17. *Hipótese.*
 
 ## Como escrever no relatório
 
@@ -68,7 +67,7 @@ Sugestão para o resultado:
 | "A skill piorou os testes." | "Não encontramos evidência de ganho com a skill." |
 | "p > 0,05, logo a skill não tem efeito." | "O estudo só conseguiria detectar diferenças muito grandes." |
 | "8 de 136 testes úteis contra 26 de 164, p < 0,01." | "1,6 contra 6,5 testes úteis por sessão, p = 0,21." |
-| "Ler `_events.py` aumenta a cobertura." | "Nas três maiores coberturas o agente leu `_events.py`, o que sugere uma hipótese a testar." |
+| "Ler `_events.py` aumenta a cobertura." | "As sessões em que o agente leu `_events.py` tiveram cobertura média maior, o que sugere uma hipótese a testar." |
 
 ## Por que a mutação ficou de fora
 
@@ -91,10 +90,10 @@ As quatro fontes falam das mesmas nove sessões. Quando concordam, a descrição
 - **Alocação por conveniência.** Sem sorteio, o valor-p só descreve o quanto o placar seria incomum se a divisão tivesse sido ao acaso. Ele não sustenta conclusão causal.
 - **Skill disponível a todos.** O arquivo estava no repositório de todas as sessões, inclusive as de controle. As transcrições de controle não mostram nenhuma leitura dele.
 - **Análises exploratórias.** Os achados sobre processo surgiram depois de ver os dados.
-- **Leitura única.** As transcrições e os testes foram codificados por IA, sem segundo avaliador. As linhas de evidência estão em [processo_sessoes.csv](dados_derivados/processo_sessoes.csv) para conferência.
-- **Respostas cortadas.** No exp7, 19 das 37 mensagens são só "continue", porque as respostas vinham cortadas.
-- **Ambiente.** O `.venv` mudou entre as sessões. O exp1 encontrou pytest instalado, e o exp6, um dia depois, precisou instalá-lo.
-- **Modelo.** O nome Qwen3.5:9b foi informado pela equipe, porque os exports não o registram. Eles também não trazem a janela de contexto, e os nomes que restaram nos arquivos sugerem tamanhos diferentes: `qweb35.:256k` no banco local do exp10 e `qwen3.5:9b_128k_1` no `.env.example`.
+- **Leitura única.** As transcrições e os testes foram codificados por IA, sem segundo avaliador. As linhas de evidência ficam nos dados internos, para conferência.
+- **Respostas cortadas.** Parte das respostas do agente veio cortada, o que levou a mensagens que só pediam para continuar.
+- **Ambiente.** O `.venv` mudou entre as sessões. Em algumas o pytest já estava instalado, e em outras foi preciso instalá-lo.
+- **Modelo.** O nome Qwen3.5:9b foi informado pela equipe, porque os exports não o registram. Eles também não trazem a janela de contexto, e os nomes que restaram nos arquivos sugerem tamanhos diferentes: `qweb35.:256k` em um banco local do opencode e `qwen3.5:9b_128k_1` no `.env.example`.
 
 ## Para uma replicação
 
@@ -106,11 +105,14 @@ As quatro fontes falam das mesmas nove sessões. Quando concordam, a descrição
 
 ## O que a equipe precisa decidir
 
-- **O destino dos dados do exp3.** Sem o termo assinado, eles não podem ser usados, mas continuam no repositório: na branch `exp3`, nas tabelas de [caracterização](dados_derivados/caracterizacao_participantes.csv), [resumo](dados_derivados/resumo_execucoes.csv) e [manifesto](manifesto_execucoes.csv) e nos textos de [auditoria](auditoria.md), [decisões](decisoes.md), [diagnóstico](diagnostico_falhas_suites.md), [validação](validacao_suites.md) e [notas](../analises_usuario.md). Retirá-los, inclusive do histórico, depende da equipe. O relatório deve citar só a exclusão e o motivo.
+- **O destino dos dados da sessão excluída.** Sem o termo assinado, eles não podem ser usados, mas continuam no repositório: na branch da sessão, nas tabelas de caracterização, resumo e manifesto e nos textos de auditoria, decisões, diagnóstico, validação e notas. Retirá-los, inclusive do histórico, depende da equipe. O relatório deve citar só a exclusão e o motivo.
+- **O destino dos dados por sessão.** Os resultados são agregados, mas os arquivos de entrada e os documentos internos de coleta continuam com uma linha ou um trecho por sessão. As versões antigas dos notebooks também continuam no histórico do git. Se o repositório for compartilhado fora da equipe, esses arquivos precisam sair antes.
 
 A alocação e o modelo informados resolvem parte das pendências de [decisoes.md](decisoes.md), que foi mantido como estava.
 
 ## Dados e reprodução
+
+Os CSVs abaixo têm uma linha por sessão ou por teste. São entradas internas das contas, e não resultados a publicar.
 
 | Arquivo | Conteúdo |
 | --- | --- |

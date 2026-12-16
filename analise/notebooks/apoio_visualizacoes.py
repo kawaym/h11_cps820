@@ -1,4 +1,8 @@
-"""Dados e convenções compartilhados pelos notebooks."""
+"""Dados e convenções compartilhados pelos notebooks.
+
+Os CSVs têm uma linha por sessão e servem só de entrada. Toda figura, tabela e texto dos notebooks
+mostra resultados agregados por grupo, sem identificar participantes.
+"""
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -19,6 +23,7 @@ EVIDENCIAS = {
     "Ativação ou uso declarado pelo agente": DECLARADO,
 }
 GRUPOS = [SEM, MENCAO, DECLARADO, REFERENCIA]
+COM, CONTROLE = "Com skill", "Controle"
 CINZA = "#8C8C8C"
 
 
@@ -33,7 +38,7 @@ def carregar():
     participantes["Evidência"] = participantes["evidencia_uso_skill"].map(EVIDENCIAS)
     assert participantes["Evidência"].notna().all()
     participantes["Grupo"] = participantes["Evidência"].map(
-        {SEM: "Sem skill", MENCAO: "Com skill", DECLARADO: "Com skill"}
+        {SEM: CONTROLE, MENCAO: COM, DECLARADO: COM}
     )
     participantes["rótulo"] = participantes["branch"]
     referencia = geral.loc[
@@ -75,31 +80,9 @@ def salvar_figura(figura, nome):
     display(Image(filename=str(caminho), width=760))
 
 
-def paineis_por_grupo(dados, grupos, metricas, nome, escala=None):
-    """Quatro métricas por grupo, com média e mediana. `escala` fixa os eixos quando `dados` é um recorte."""
-    escala = dados if escala is None else escala
-    fig, eixos = nova_figura(6, 2, 2, sharey=True)
-    fig.subplots_adjust(wspace=.1, hspace=.3)
-    contagens = dados["grupo"].value_counts()
-    for eixo, (campo, metrica, percentual) in zip(eixos.flat, metricas, strict=True):
-        maximo = 100 if campo in ("cobertura_ramos_pct", "escore_mutacao_pct") else float(escala[campo].max())
-        for posicao, (grupo, _) in enumerate(grupos):
-            serie = dados.loc[dados["grupo"].eq(grupo)].sort_values("execucao_id")
-            n = len(serie)
-            if n > 1:
-                eixo.vlines(serie[campo].median(), posicao - .34, posicao + .34, color=CINZA, linewidth=1.2, zorder=1)
-                eixo.scatter(serie[campo].mean(), posicao + .4, s=20, marker="s", facecolor="white",
-                             edgecolor="black", linewidth=.8, zorder=4)
-            for indice, (rotulo, valor) in enumerate(zip(serie["rotulo"], serie[campo], strict=True)):
-                y = posicao if n == 1 else posicao - .3 + .56 * indice / (n - 1)
-                eixo.scatter(valor, y, s=16, color="black", marker="D" if grupo == "referencia" else "o", zorder=3)
-                borda = valor > .8 * maximo
-                eixo.annotate(rotulo, (valor, y), xytext=(-4 if borda else 4, 0), textcoords="offset points",
-                              fontsize=7.5, ha="right" if borda else "left", va="center",
-                              zorder=5)
-        for divisoria in range(len(grupos) - 1):
-            eixo.axhline(divisoria + .5, color=CINZA, linewidth=.4)
-        eixo.set(xlim=(-.04 * maximo, 1.06 * maximo), ylim=(len(grupos) - .5, -.5),
-                 xlabel=metrica + (" (%)" if percentual else ""))
-        eixo.set_yticks(range(len(grupos)), [f"{rotulo} ({contagens.get(grupo, 0)})" for grupo, rotulo in grupos])
-    salvar_figura(fig, nome)
+def resumir(dados, colunas):
+    """Média, desvio-padrão e mediana de cada coluna por grupo. `colunas` associa coluna a rótulo."""
+    return (dados.groupby("Grupo")[list(colunas)].agg(["mean", "std", "median"]).stack(0, future_stack=True)
+            .rename(columns={"mean": "Média", "std": "Desvio-padrão", "median": "Mediana"})
+            .unstack("Grupo").swaplevel(axis=1)[[COM, CONTROLE]].loc[list(colunas)]
+            .rename(index=colunas).rename_axis(index=None, columns=[None, None]))

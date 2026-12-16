@@ -1,9 +1,8 @@
-"""Dados e convenções dos notebooks 10 a 12, que usam a alocação confirmada pela equipe."""
+"""Dados e convenções dos notebooks 08 e 10 a 12, que usam a alocação confirmada pela equipe."""
 import pandas as pd
 
-from apoio_visualizacoes import CINZA, DADOS, nova_figura, salvar_figura  # noqa: F401
+from apoio_visualizacoes import CINZA, COM, CONTROLE, DADOS, nova_figura, salvar_figura  # noqa: F401
 
-COM, CONTROLE = "Com skill", "Controle"
 RAMOS = 82
 
 # Respostas do questionário em ordem crescente, como no formulário.
