@@ -10,8 +10,9 @@ Este documento reúne o que a análise do branch `analise-resultados` já mostra
 
 ## O que mudou na base da análise
 
-- **Sessões válidas.** São nove: cinco com skill (exp1, exp4, exp7, exp8 e exp10) e quatro de controle (exp2, exp5, exp6 e exp9), registradas em [alocacao.csv](dados_derivados/alocacao.csv). O exp3 foi excluído por falta de resposta ao questionário de caracterização. Os grupos são os mesmos que o branch já usava. Só o [notebook 03](notebooks/03_perfis_e_pareamento.ipynb) ainda inclui a resposta atribuída ao exp3, no agrupamento de perfis, e ele mesmo mostra que sem ela os grupos dos outros nove não mudam.
-- **Alocação.** Foi feita por conveniência. Quem recebeu a skill era livre para usá-la ou não. Todas as sessões usaram o mesmo modelo.
+- **Sessões válidas.** São nove: cinco com skill (exp1, exp4, exp7, exp8 e exp10) e quatro de controle (exp2, exp5, exp6 e exp9), registradas em [alocacao.csv](dados_derivados/alocacao.csv). A equipe excluiu o exp3 por falta de resposta ao questionário de caracterização, e ele não entra em nenhuma conta nem figura dos notebooks. Os grupos são os mesmos que o branch já usava.
+- **Alocação.** Foi feita por conveniência, sem tentativa de formar pares. Quem recebeu a skill era livre para usá-la ou não.
+- **Modelo.** Todas as sessões usaram o Qwen3.5:9b.
 - **Resultado principal.** Passa a ser a cobertura de ramos da suíte **como entregue**, sem correção nem exclusão. A versão corrigida entra como análise de sensibilidade.
 - **Unidade.** É a sessão. Os testes de uma mesma sessão saem da mesma conversa e não contam como observações separadas.
 
@@ -20,7 +21,6 @@ Este documento reúne o que a análise do branch `analise-resultados` já mostra
 | Insight | Onde |
 | --- | --- |
 | As 33 falhas observadas são defeitos dos testes. Nenhuma aponta problema no h11. | [Classificação das falhas](classificacao_falhas_suites.md) |
-| O exp3, agora excluído, testou uma API inventada. O agente descreveu `producer_consumer` sem ter lido o código, e os 20 testes falham. | [Notas do pesquisador](../analises_usuario.md) |
 | No exp5, 43 dos 73 testes exercitam funções escritas pelo próprio agente, e não o h11. | [Diagnóstico](diagnostico_falhas_suites.md) |
 | Os 77,8% de cobertura informados no exp7 medem os próprios arquivos de teste. | [Auditoria](auditoria.md) |
 | A validação feita na sessão nem sempre é a do arquivo entregue (exp2, exp4, exp5 e exp6). | [Diagnóstico](diagnostico_falhas_suites.md) |
@@ -35,7 +35,7 @@ Cada item termina com a força da evidência. **Medido** é um fato verificável
 ### Comparação entre os grupos · [notebook 10](notebooks/10_alocacao_e_comparacao.ipynb)
 
 1. **A cobertura média foi menor com skill, e a diferença é compatível com o acaso.** A sessão com skill cobre mais ramos em 5,5 dos 20 pares possíveis (empate vale meio), quando o esperado sem efeito é 10 (p = 0,31). O intervalo da diferença vai de −58,5 a +18,3 pontos. *Medido, inconclusivo.*
-2. **O p abaixo de 0,05 depende de dois consertos.** Na versão corrigida pelos pesquisadores o p é 0,048. Se só o exp4 voltar a contar como foi entregue, ele sobe para 0,063. Se só o exp5 voltar, para 0,37. De 12 combinações de regras, 3 ficam abaixo de 0,05 e nenhuma favorece a skill. *Medido.*
+2. **O p abaixo de 0,05 depende de dois consertos.** Na versão corrigida pelos pesquisadores o p é 0,048. Se só o exp4 voltar a contar como foi entregue, ele sobe para 0,063. Se só o exp5 voltar, para 0,37. Variando também o grupo do exp7, o p passa de 0,05 nas outras combinações, e nenhuma favorece a skill. *Medido.*
 3. **Os grupos já eram diferentes antes da sessão.** Os quatro do controle programam há mais de cinco anos, contra um dos cinco com skill (p = 0,048). O controle também declara mais uso de pytest (p = 0,19). Isso impede atribuir a diferença só à skill, mas também não a explica sozinho: o exp1 programa há menos de um ano e cobriu 48,8%, e o exp10 programa há mais de cinco e cobriu 7,3%. *Medido.*
 4. **O uso da skill nas transcrições bate com a alocação.** Os cinco participantes com skill a mencionaram, e nas quatro sessões de controle a palavra nem aparece. Comparar por alocação ou por uso dá os mesmos grupos. No exp4 e no exp7 o agente declara o uso, e no exp10 o texto da skill está anexado à mensagem. No exp1 e no exp8 o indício, além da menção, é o vocabulário que ela ensina (Arrange/Act/Assert e `@pytest.mark.slow`), ausente em todo o controle. O exp7 a acionou tarde, depois de cinco testes prontos. Contando-o como controle, a diferença cai de 21,9 para 13,2 pontos. *Medido.*
 5. **O acionamento da skill não deixa rastro no export.** No banco local do opencode, a mensagem do exp10 traz o texto completo do `SKILL.md` anexado, sem chamada de ferramenta registrada. Isso explica por que a auditoria encontrou zero chamadas e classificou o uso como indeterminado. *Medido no exp10, inferido nas demais.*
@@ -57,11 +57,11 @@ Cada item termina com a força da evidência. **Medido** é um fato verificável
 
 Sugestão para o método:
 
-> Foram dez sessões, uma por participante. Uma sessão do grupo com skill foi excluída por falta de resposta ao questionário de caracterização, restando cinco com skill e quatro de controle. A alocação foi por conveniência, e quem recebeu a skill podia decidir se e quando usá-la. As transcrições mostram que os cinco a acionaram, um deles só depois dos primeiros testes, e que nenhum participante do controle o fez. Todas as sessões usaram o mesmo modelo. O desfecho é a cobertura de ramos de `h11.Connection` pela suíte como entregue. Para cada par formado por uma sessão de cada grupo, contamos qual cobriu mais ramos. O valor-p é exato: a proporção das 126 divisões possíveis das nove sessões em grupos de 5 e 4 com um placar tão desequilibrado quanto o observado (teste de Mann–Whitney). A unidade de análise é a sessão. As demais análises são exploratórias.
+> Foram dez sessões, uma por participante. Uma sessão do grupo com skill foi excluída por falta de resposta ao questionário de caracterização, restando cinco com skill e quatro de controle. A alocação foi por conveniência, sem sorteio nem formação de pares, e quem recebeu a skill podia decidir se e quando usá-la. As transcrições mostram que os cinco a acionaram, um deles só depois dos primeiros testes, e que nenhum participante do controle o fez. Todas as sessões usaram o modelo Qwen3.5:9b, servido por Ollama. O desfecho é a cobertura de ramos de `h11.Connection` pela suíte como entregue. Para cada par formado por uma sessão de cada grupo, contamos qual cobriu mais ramos. O valor-p é exato: a proporção das 126 divisões possíveis das nove sessões em grupos de 5 e 4 com um placar tão desequilibrado quanto o observado (teste de Mann–Whitney). A unidade de análise é a sessão. As demais análises são exploratórias.
 
 Sugestão para o resultado:
 
-> O grupo com skill cobriu em média 14,4% dos ramos, e o controle, 36,3% (5,5 vitórias em 20 pares, p = 0,31, intervalo de 96,8% de confiança de −58,5 a +18,3 pontos percentuais). Com nove sessões, o resultado é inconclusivo. Incluir a sessão excluída não muda a conclusão (12,0% contra 36,3%, p = 0,24). Como a alocação foi por conveniência e os grupos diferiam em experiência de programação, a diferença não pode ser atribuída à skill.
+> O grupo com skill cobriu em média 14,4% dos ramos, e o controle, 36,3% (5,5 vitórias em 20 pares, p = 0,31, intervalo de 96,8% de confiança de −58,5 a +18,3 pontos percentuais). Com nove sessões, o resultado é inconclusivo. Como a alocação foi por conveniência e os grupos diferiam em experiência de programação, a diferença não pode ser atribuída à skill.
 
 | Evite | Prefira |
 | --- | --- |
@@ -94,7 +94,7 @@ As quatro fontes falam das mesmas nove sessões. Quando concordam, a descrição
 - **Leitura única.** As transcrições e os testes foram codificados por IA, sem segundo avaliador. As linhas de evidência estão em [processo_sessoes.csv](dados_derivados/processo_sessoes.csv) para conferência.
 - **Respostas cortadas.** No exp7, 19 das 37 mensagens são só "continue", porque as respostas vinham cortadas.
 - **Ambiente.** O `.venv` mudou entre as sessões. O exp1 encontrou pytest instalado, e o exp6, um dia depois, precisou instalá-lo.
-- **Modelo.** A equipe confirma que foi o mesmo em todas as sessões, mas os exports não o registram. No banco local, o exp10 aparece com `qweb35.:256k` (Ollama), nome diferente do exemplo em `.env.example` (`qwen3.5:9b_128k_1`). O relatório precisa citar o nome e a janela de contexto corretos.
+- **Modelo.** O nome Qwen3.5:9b foi informado pela equipe, porque os exports não o registram. Eles também não trazem a janela de contexto, e os nomes que restaram nos arquivos sugerem tamanhos diferentes: `qweb35.:256k` no banco local do exp10 e `qwen3.5:9b_128k_1` no `.env.example`.
 
 ## Para uma replicação
 
@@ -106,11 +106,9 @@ As quatro fontes falam das mesmas nove sessões. Quando concordam, a descrição
 
 ## O que falta confirmar com a equipe
 
-- De quem é a resposta de questionário que o branch atribui ao exp3 (linha 5 do formulário)? A equipe informou que essa sessão não tem resposta. Se ela for de outra pessoa do estudo, a ligação entre respostas e sessões precisa ser revista, porque a comparação inicial dos grupos depende dela.
-- O notebook 03 registra que a equipe tentou formar pares pelo gráfico de radar. Isso fez parte da alocação por conveniência? O relatório precisa descrever um processo só.
-- Qual é o nome exato do modelo a citar no relatório?
+- **O motivo da exclusão do exp3.** A equipe informou que não houve resposta ao questionário. O [CSV de caracterização](dados_derivados/caracterizacao_participantes.csv), porém, traz uma resposta completa ligada a essa sessão (linha 5 do formulário). Ela não entra em nenhuma conta, mas o motivo citado no relatório precisa combinar com esse registro.
 
-A alocação informada resolve parte da pendência 2 de [decisoes.md](decisoes.md), que foi mantido como estava.
+A alocação e o modelo informados resolvem parte das pendências de [decisoes.md](decisoes.md), que foi mantido como estava.
 
 ## Dados e reprodução
 

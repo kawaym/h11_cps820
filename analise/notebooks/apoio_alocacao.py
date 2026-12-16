@@ -27,34 +27,26 @@ ESCALAS = {
 }
 
 
-def carregar_sessoes(com_excluidas=False):
+def carregar_sessoes():
     """Uma linha por sessão em análise: alocação, processo, medidas das suítes e questionário em níveis.
 
-    `com_excluidas=True` inclui o exp3, só para medir o efeito da exclusão. O questionário dele fica
-    vazio: a equipe informou que não houve resposta, embora o CSV traga uma.
+    Ficam fora as sessões com `na_analise` igual a "não" em alocacao.csv.
     """
-    sessoes = pd.read_csv(DADOS / "alocacao.csv")
+    sessoes = pd.read_csv(DADOS / "alocacao.csv").query("na_analise == 'sim'")
     for nome in ("processo_sessoes", "suites_entregues", "caracterizacao_participantes"):
         sessoes = sessoes.merge(pd.read_csv(DADOS / f"{nome}.csv"), on=["execucao_id", "branch"],
                                 how="left", validate="one_to_one")
-    assert len(sessoes) == 10 and sessoes["sha_entrega"].notna().all()
+    assert len(sessoes) == 9 and sessoes["sha_entrega"].notna().all()
     sessoes["grupo"] = sessoes["condicao_alocada"].map({"com skill": COM, "controle": CONTROLE})
     sessoes["ramos_entregue"] = sessoes.pop("ramos_cobertos")
 
-    # Medida do branch de análise, após correções e exclusões. O exp3 ficou sem nenhum teste
-    # aproveitável (20 de 20 inválidos) e por isso entra com zero ramos.
+    # Medida dos notebooks 01 a 09, após correções e exclusões.
     corrigidas = pd.read_csv(DADOS / "resumo_execucoes.csv").set_index("execucao_id")["ramos_cobertos"]
-    sessoes["ramos_corrigida"] = sessoes["execucao_id"].map(corrigidas)
-    assert sessoes.loc[sessoes["ramos_corrigida"].isna(), "branch"].tolist() == ["exp3"]
-    sessoes["ramos_corrigida"] = sessoes["ramos_corrigida"].fillna(0).astype(int)
+    sessoes["ramos_corrigida"] = sessoes["execucao_id"].map(corrigidas).astype(int)
 
     for coluna, (_, escala) in ESCALAS.items():
         sessoes[coluna] = sessoes[coluna].map(escala.index)
-    sessoes = sessoes.set_index("branch", drop=False)
-    em_analise = sessoes["na_analise"].eq("sim")
-    if com_excluidas:
-        return sessoes.assign(**{coluna: sessoes[coluna].where(em_analise) for coluna in ESCALAS})
-    return sessoes.loc[em_analise].copy()
+    return sessoes.set_index("branch", drop=False)
 
 
 def pontos(ramos):
